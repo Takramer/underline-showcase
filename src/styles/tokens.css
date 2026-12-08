@@ -1,0 +1,210 @@
+/* ─── Underline design tokens · "Plates" ──────────────────────
+   Two themes, each tuned on its own rather than inverted from the other:
+     light  cream paper, black ink; a lighter cream raises a surface
+     dark   warm black; hierarchy is luminance stepping
+                        UP, because a shadow on a dark page is invisible
+
+   Three layers, read top to bottom:
+     1. Primitives per theme: canvas, surfaces, text, borders, signals.
+        Components never read these directly.
+     2. Semantic roles (--bg, --surface, --ink, --line …): what components
+        consume. A role can point at a different primitive per theme, which
+        is the whole point: a popover is surface-1 on paper, surface-2 on
+        carbon.
+     3. Tone (data-tone on <html>): the one accent. Follows the S&P on shell
+        views and a brief's own grade while that brief is open.
+
+   Actions are ink, not tone. A Generate button that turns red on a down day
+   reads as danger, and a green check on the watchlist reads as a gain. Tone
+   colours planes and accents; ink is what you press.
+
+   Documented in DESIGN.md. src/styles/contrast.selfcheck.js asserts the
+   text tiers and signals clear WCAG AA on every surface they sit on.  ─── */
+
+/* ── 1+2 · light ──────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+
+  --canvas:        #F3EDE0;
+  --surface-1:     #FAF6EC;
+  --surface-2:     #E9E2D2;   /* recessed well: table heads, side panels */
+  --surface-hover: rgb(14 14 14 / 0.05);
+
+  --text-1: #0E0E0E;
+  --text-2: #45413A;
+  --text-3: #5E5A52;
+
+  --border-subtle: rgb(14 14 14 / 0.12);   /* structural hairlines */
+  --border:        rgb(14 14 14 / 0.22);   /* a control at rest */
+  --border-strong: rgb(14 14 14 / 0.40);   /* hover, focus, emphasis */
+  --border-rule:   #0E0E0E;                /* section rules: the grid's spine */
+
+  /* Blue is money kept or a rise; red is money spent or a fall. Never green:
+     the page is not a ticker. --hot is the red as a fill; --neg is the red
+     dark enough to be text on paper. */
+  --pos: #1B35F5;  --pos-bg: rgb(27 53 245 / 0.08);
+  --neg: #B42A0E;  --neg-bg: rgb(240 67 28 / 0.10);
+  --warn: #8A5200; --warn-bg: rgb(138 82 0 / 0.10);
+  --hot: #F0431C;
+
+  /* roles */
+  --bg:          var(--canvas);
+  --surface:     var(--surface-1);   /* popovers, modals */
+  --control:     var(--surface-1);   /* inputs, secondary buttons, chips */
+  --sunken:      var(--surface-2);   /* the second neutral layer */
+  --hover:       var(--surface-hover);
+  --seg-on:      var(--surface-1);   /* segmented-control thumb */
+  --ink:   var(--text-1);
+  --ink-2: var(--text-2);
+  --ink-3: var(--text-3);
+  --hair:        var(--border-subtle);
+  --line:        var(--border);
+  --line-strong: var(--border-strong);
+  --rule:        var(--border-rule);
+
+  --ink-hover: #2B2925;              /* primary button hover */
+  --on-ink:    #F3EDE0;              /* text on an ink fill */
+  --on-neg:    #FFFFFF;
+  --focus:      #1B35F5;
+  --focus-ring: rgb(27 53 245 / 0.22);
+  --scrim:      rgb(14 14 14 / 0.40);
+  --tint: 10%;                       /* color-mix weight for grade/tag tints */
+  --shadow-pop: 0 1px 2px rgb(10 11 13 / 0.06), 0 18px 40px -14px rgb(10 11 13 / 0.24);
+  --seg-shadow: 0 0 0 1px rgb(10 11 13 / 0.10), 0 1px 2px rgb(10 11 13 / 0.08);
+}
+
+/* ── 1+2 · dark ───────────────────────────────────────────────────────────── */
+/* Screen only: paper is white, so a brief printed from dark mode takes the
+   light palette rather than light-grey text on a white page. */
+@media screen {
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas:        #0E0E0E;
+  --surface-1:     #171614;
+  --surface-2:     #201E1B;
+  --surface-hover: #2A2723;
+
+  --text-1: #F3EDE0;
+  --text-2: #B9B2A3;
+  --text-3: #9A9385;
+
+  --border-subtle: rgb(255 255 255 / 0.07);
+  --border:        rgb(255 255 255 / 0.11);
+  --border-strong: rgb(255 255 255 / 0.16);
+  --border-rule:   rgb(243 237 224 / 0.45);
+
+  /* Saturated enough to read as blue and red, not lavender and salmon; both
+     above 6:1 on the dark page. */
+  --pos: #6F8BFF;  --pos-bg: rgb(111 139 255 / 0.14);
+  --neg: #FF6B47;  --neg-bg: rgb(255 107 71 / 0.14);
+  --warn: #F5B03E; --warn-bg: rgb(245 176 62 / 0.12);
+  --hot: #F0431C;
+
+  --surface: var(--surface-2);       /* raised one step above the page */
+  --control: var(--surface-1);
+  --sunken:  var(--surface-1);       /* the "well" lifts rather than sinks */
+  /* The thumb was surface-hover on a surface-1 track, 1.25:1, hard to find.
+     Lifted a step and ringed in the rule colour (4:1 against the track). */
+  --seg-on:  color-mix(in srgb, var(--text-1) 24%, var(--surface-1));
+
+  --ink-hover: #FFFFFF;
+  --on-ink:    #0E0E0E;
+  --on-neg:    #2A0B08;
+  --focus:      #8C9BFF;
+  --focus-ring: rgb(140 155 255 / 0.28);
+  --scrim:      rgb(0 0 0 / 0.62);
+  --tint: 14%;
+  --shadow-pop: none;
+  --seg-shadow: 0 0 0 1px var(--border-rule);
+}
+}
+
+/* ── theme-independent ────────────────────────────────────────────────────── */
+:root {
+  /* Type. Epilogue is the voice: headlines, figures set large, the interface.
+     Literata is for reading: anything longer than two lines. Spline Sans Mono
+     is for labels, tickers and figures in tables. --disp is kept as a name so
+     older rules still resolve; it is Epilogue now, set heavy and tight. */
+  --disp: "Epilogue Variable", "Epilogue", system-ui, sans-serif;
+  --ff:   "Epilogue Variable", "Epilogue", system-ui, -apple-system, sans-serif;
+  --read: "Literata Variable", "Literata", Georgia, serif;
+  --mono: "Spline Sans Mono Variable", "Spline Sans Mono", ui-monospace, Menlo, monospace;
+
+  /* 1.125-ish steps. 11px is the floor: the old 9.5/10px labels sat in the
+     tertiary tier and were legible to nobody. */
+  --fs-2xs: 11px;   --fs-xs: 11.5px; --fs-sm: 12.5px; --fs-base: 13.5px;
+  --fs-md: 15px;    --fs-lg: 17px;   --fs-xl: 20px;   --fs-2xl: 26px;
+  --fs-3xl: 34px;   --fs-4xl: 44px;
+  --track-label: 0.06em;             /* mono uppercase micro-labels */
+
+  /* Space: 4px grid, no off-grid steps. Inside a group is always tighter than
+     between groups — --s3/--s4 inside, --s7 and up between sections. */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px; --s5: 20px;
+  --s6: 24px; --s7: 32px; --s8: 40px; --s9: 56px; --s10: 80px;
+
+  /* Shape is grammar. Things you press are 4px; things that float over the
+     page are 6px; the page's own planes (hero, masthead, tables, grids) are
+     square. A rounded corner means "this is an object", never "this is a
+     section". */
+  --r-ctl: 4px;
+  --r-pop: 6px;
+  --r-sm: var(--r-ctl);              /* legacy names */
+  --r-md: var(--r-pop);
+
+  /* Motion, tier 1. Three curves, four durations; nothing outside them.
+     Expo for anything answering a pointer, quart for state settling,
+     in-out cubic for structure moving as a whole. */
+  --ease-out-expo:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart:   cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 120ms;   /* press, colour flip */
+  --dur-2: 160ms;   /* hover, border light-up */
+  --dur-3: 200ms;   /* indicator slides, popover in, disclosure */
+  --dur-4: 480ms;   /* a value travelling: meters, bars */
+  /* legacy names, kept so nothing reads an undefined var */
+  --ease: var(--ease-out-expo);
+  --t-fast: var(--dur-1);
+  --t: var(--dur-2);
+  --t-slow: var(--dur-4);
+
+  --measure: 66ch;
+  --page-max: 1168px;
+  --gutter: 32px;
+  --header-h: 56px;
+
+  /* Semantic z-scale. The header outranks the mobile nav strip below it:
+     both are sticky, a sticky element with a z-index is its own stacking
+     context, and the later sibling wins a tie. */
+  --z-sticky: 30;
+  --z-header: 35;
+  --z-drop: 40;
+  --z-overlay: 80;
+}
+
+/* ── 3 · tone ─────────────────────────────────────────────────────────────────
+   Every tone defines every token:
+     --brand       accent for text, rules and indicators on the page
+     --brand-2     its hover
+     --brand-bg    tint behind brand-coloured text
+     --brand-fill  the plane: hero, masthead, plan cards
+     --on-brand    text on that plane
+     --fill-edge   the plane's top edge. Light planes are deep enough to
+                   carry the tone alone; a dark plane is nearly carbon, so
+                   the tone rides on a 1px rule along its top.
+   The fills are dark in BOTH themes on purpose. The old dark theme lit them
+   to a mid-green under white text: 3.6:1, and it vibrated. */
+[data-tone] { --on-brand-line: rgb(255 255 255 / 0.18); --on-brand-line-2: rgb(255 255 255 / 0.12); --fill-edge: transparent; }
+
+[data-tone="up"]   { --brand: #1B35F5; --brand-2: #1226B8; --brand-bg: rgb(27 53 245 / 0.08);  --brand-fill: #152CC8; --on-brand: #F3EDE0; }
+[data-tone="down"] { --brand: #B42A0E; --brand-2: #8A230C; --brand-bg: rgb(240 67 28 / 0.10);  --brand-fill: #8A230C; --on-brand: #F3EDE0; }
+[data-tone="flat"] { --brand: #0E0E0E; --brand-2: #45413A; --brand-bg: rgb(14 14 14 / 0.06);   --brand-fill: #0E0E0E; --on-brand: #F3EDE0; }
+[data-tone="warn"] { --brand: #8A5200; --brand-2: #6B3F00; --brand-bg: rgb(138 82 0 / 0.10);   --brand-fill: #6B3F00; --on-brand: #F3EDE0; }
+
+@media screen {
+[data-theme="dark"][data-tone] { --on-brand-line: rgb(255 255 255 / 0.10); --on-brand-line-2: rgb(255 255 255 / 0.07); }
+[data-theme="dark"][data-tone="up"]   { --brand: #6F8BFF; --brand-2: #9DB0FF; --brand-bg: rgb(111 139 255 / 0.14); --brand-fill: #152CC8; --on-brand: #F3EDE0; }
+[data-theme="dark"][data-tone="down"] { --brand: #FF6B47; --brand-2: #FF9478; --brand-bg: rgb(255 107 71 / 0.14);  --brand-fill: #8A230C; --on-brand: #F3EDE0; }
+[data-theme="dark"][data-tone="flat"] { --brand: #F3EDE0; --brand-2: #FFFFFF; --brand-bg: rgb(243 237 224 / 0.08); --brand-fill: #201E1B; --on-brand: #F3EDE0; --fill-edge: rgb(243 237 224 / 0.3); }
+[data-theme="dark"][data-tone="warn"] { --brand: #F5B03E; --brand-2: #FFC96B; --brand-bg: rgb(245 176 62 / 0.12);  --brand-fill: #6B3F00; --on-brand: #F3EDE0; }
+}

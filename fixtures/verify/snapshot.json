@@ -1,0 +1,181 @@
+{
+  "INTC/bench-C": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "INTC/bench-D": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "INTC/bench-N": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "INTC/bench-U": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "INTC/bench-X": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "JPM/bench-A": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "JPM/bench-C": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "JPM/bench-N": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "JPM/bench-Q": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "KO/bench-A": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 2,
+    "violations": [
+      "warn segment_outside_note segmentHighlights[0]",
+      "warn segment_outside_note segmentHighlights[3]"
+    ]
+  },
+  "KO/bench-K": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "KO/bench-Q": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "KO/bench-S": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "MSFT/bench-E": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "MSFT/bench-G": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "MSFT/bench-J": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "MSFT/bench-K": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "MSFT/bench-Y": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "TSLA/bench-Q": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "TSLA/bench-U": {
+    "ok": false,
+    "blocking": 1,
+    "warnings": 0,
+    "violations": [
+      "block direction_contradiction summary"
+    ]
+  },
+  "TSLA/bench-V": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "TSLA/bench-W": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "TSLA/blind-K": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "TSLA/blind-M": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "TSLA/blind-P": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "TSLA/blind-R": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "TSLA/blind-S": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "TSLA/blind-V": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  },
+  "TSLA/blind-W": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 0,
+    "violations": []
+  }
+}

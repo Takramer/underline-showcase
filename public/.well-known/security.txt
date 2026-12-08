@@ -1,0 +1,7 @@
+# https://www.rfc-editor.org/rfc/rfc9116
+# ponytail: Expires is a hard date the RFC requires — bump it yearly or the
+# file reads as abandoned, which is worse than not having one.
+Contact: mailto:contact@underline.report
+Preferred-Languages: en
+Canonical: https://underline.takramer.workers.dev/.well-known/security.txt
+Expires: 2027-08-13T00:00:00.000Z

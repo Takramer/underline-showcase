@@ -1,0 +1,826 @@
+/* ─── "Plates": the November 2026 redesign ───────────────────────────────────
+   Loaded after global.css. Holds what the new direction adds or overrides, so
+   the change reads as one file while the older views are moved across; rules
+   here fold back into global.css once every view is done.
+
+   The idea: a page reads at a glance, as a few large plates each carrying one
+   thing, and the depth is one press away and never removed. Cream paper,
+   black ink, cobalt for money kept or a rise, red for money spent or a fall.
+   Everything is square. Decided in redesign/answers.md, "Direction picked". */
+
+:root { --r-ctl: 0px; --r-pop: 0px; --rail: 0px; }
+#rail-slot, .rail-sub { display: none; }
+
+/* ── type ─────────────────────────────────────────────────────────────────── */
+.mark, .shelf h4, .ac-h, .page-head h1 {
+  font-family: var(--disp); font-weight: 800; letter-spacing: -0.045em;
+}
+.mark { font-size: 21px; padding-bottom: 2px; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; }
+/* Reading text: anything a person settles into. */
+.lede-p, .pull, .ipo-lede, .serif, .doc p, .rows p { font-family: var(--read); letter-spacing: 0; }
+.lede-p { font-size: 19px; line-height: 1.55; max-width: 36em; text-wrap: pretty; }
+.pull, .ipo-lede { font-size: 21px; line-height: 1.45; }
+.doc p { font-size: 16.5px; line-height: 1.55; }
+.rows p { font-size: 15.5px; }
+.doc h3 { font-size: 26px; letter-spacing: -0.04em; }
+
+/* ── shell: the bar becomes a rail on a wide screen ───────────────────────── */
+@media (min-width: 1180px) {
+  :root { --rail: 216px; --header-h: 0px; }
+  .bar {
+    position: fixed; inset: 0 auto 0 0; width: var(--rail); height: auto;
+    flex-direction: column; align-items: stretch; gap: var(--s6);
+    padding: 22px 20px; border-bottom: 0; border-right: 1px solid var(--rule);
+  }
+  .nav { flex-direction: column; gap: 0; border-top: 1px solid var(--rule); font-size: var(--fs-md); }
+  .nav a { padding: 8px 0; border-bottom: 1px solid var(--hair); display: flex; align-items: center; justify-content: space-between; color: var(--ink); }
+  .nav-ind { display: none; }
+  .nav [aria-current], .nav:not(.is-ready) [aria-current] { font-weight: 800; box-shadow: none; }
+  .nav [aria-current]::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hot); }
+  /* A long brief's contents outgrow a laptop screen (21 rows, 631px, against
+     441px at 1440x855). The list scrolls inside the rail, follows the section
+     being read, and a shade at the bottom edge says there is more until the
+     end, the same shade .tscroll uses sideways. */
+  #rail-slot {
+    display: block; flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+    background:
+      linear-gradient(to top, var(--bg) 40%, transparent) bottom / 100% 32px no-repeat local,
+      linear-gradient(to top, color-mix(in srgb, var(--ink) 14%, transparent), transparent) bottom / 100% 12px no-repeat scroll;
+  }
+  #rail-slot:empty { display: none; }
+  .rail-toc .pl-lab { margin-bottom: var(--s2); }
+  .rail-toc .contents a { font-size: var(--fs-sm); padding: 4px 0; }
+  /* The rail carries the contents list here; The record is the list below this width. */
+  .rec-pl { display: none; }
+  .bar-r { margin: auto 0 0; flex-wrap: wrap; gap: var(--s2); }
+  .bar-r .who { display: flex; gap: var(--s2); flex: 1 1 100%; }
+  .bar-r .who > .btn { flex: 1; justify-content: center; }
+  /* Log in reads as a link on the rail's text edge (x=20, with the nav labels),
+     not a label centred 23px in on an invisible box. */
+  .bar-r .who > .btn-q { justify-content: flex-start; padding-inline: 0; border-inline-start-width: 0; }   /* the clear border put the label at 21 */
+  @media (hover: hover) { .bar-r .who > .btn-q:hover { background: transparent; } }
+  /* How a brief is built: one quiet line under the sections, not a sixth one. */
+  .rail-sub { display: block; margin-top: calc(var(--s3) - var(--s6)); font-size: var(--fs-sm); color: var(--ink-3); transition: color var(--dur-2) var(--ease-out-quart); }
+  .rail-sub[aria-current] { color: var(--ink); font-weight: 600; }
+  @media (hover: hover) { .rail-sub:hover { color: var(--ink); } }
+  .menu { top: auto; bottom: calc(100% + 8px); right: auto; left: 0; transform-origin: bottom left; }
+  .app-shell > main { margin-left: var(--rail); }
+}
+
+/* ── plates ───────────────────────────────────────────────────────────────── */
+.pl { padding: var(--s7) 0 var(--s9); border-top: 1px solid var(--rule); scroll-margin-top: 80px; }
+.pl-top { border-top: 0; padding-top: var(--s8); }
+/* An inverted plate, edge to edge. It takes the page's ink as its ground, so
+   it is black on the cream theme and cream on the black one. */
+.pl-dark {
+  background: var(--ink); color: var(--bg); border-top: 0;
+  --bleed: calc((100vw - var(--rail) - 100%) / 2);
+  margin-inline: calc(-1 * var(--bleed)); padding-inline: var(--bleed);
+  --pos: #A9B4FF; --neg: #FF8A6B;
+}
+[data-theme="dark"] .pl-dark { --pos: #1B35F5; --neg: #B42A0E; }
+.pl-dark + .pl { border-top: 0; }
+.pl-h { font-size: clamp(40px, 5.4vw, 72px); line-height: 0.92; letter-spacing: -0.06em; margin-bottom: var(--s6); }
+.pl-lab { display: block; font: 500 var(--fs-2xs)/1.4 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: color-mix(in srgb, currentColor 68%, transparent); }
+.pl-lab + .pl-h { margin-top: var(--s3); }
+.pl-dark .pl-note { color: inherit; font-size: var(--fs-lg); }
+.pl-note { margin-top: var(--s5); font-size: var(--fs-sm); color: var(--ink-3); }
+
+.pl-id { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font: 500 var(--fs-2xs)/1.4 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); }
+.pl-id .chip { background: var(--ink); color: var(--bg); padding: 4px 9px; }
+.pl-depth { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+/* The brief's masthead: the facts wrap among themselves and the actions keep
+   the first row, so a longer line (a 10-K brief says so) never pushes the
+   buttons down onto the grade. 28px is the buttons' height: one line of facts
+   centres on them. */
+.pl-meta { flex: 1 1 320px; min-width: 0; min-height: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.pl-id:has(> .pl-meta) { align-items: flex-start; }
+/* 24px above: the grade's letter stands that far clear of the Glance/Full switch. */
+.pl-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s8); align-items: end; margin: var(--s6) 0 var(--s5); }
+.pl-head h1 { font-size: clamp(32px, 4.2vw, 54px); line-height: 0.98; letter-spacing: -0.05em; max-width: 19em; }
+/* A headline of three lines or more at full size crowds the grade; a long one sets a step down. */
+.pl-head h1.long { font-size: clamp(26px, 3vw, 40px); line-height: 1.04; letter-spacing: -0.04em; max-width: 24em; }
+/* Tight tracking also pulls in the space after the last letter, so the letter
+   hung 3.6px past the caption under it. The padding gives most of it back; what
+   is left is the letter's own side bearing, so its ink meets the column edge. */
+/* Who wrote it and from what, with the filing and the method one press away. */
+/* One quiet line over the strip when a quarter's brief carries the year's figures. */
+
+/* The four figures a reader looks for first. */
+.glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--rule); margin-bottom: var(--s6); }
+.glance > div { padding: 10px 16px 11px 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.glance .pl-lab { width: 100%; }
+.glance b { font-size: 30px; font-weight: 800; line-height: 1.1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.glance small, .figs small { font: 500 var(--fs-sm) var(--mono); }
+
+/* ── the flow diagram ─────────────────────────────────────────────────────── */
+/* 24px clear below, whatever follows. The figure is a size container: the
+   ribbons show only where their labels come out at 11px or more. */
+.flow { margin: 0 0 var(--s6); container-type: inline-size; }
+.flow figcaption { margin-bottom: var(--s3); }
+.flow svg { width: 100%; height: auto; overflow: visible; }
+.flow text { font-family: var(--ff); fill: var(--ink); }
+.flow .fl-k { font: 500 12px var(--mono); letter-spacing: 0.07em; text-transform: uppercase; fill: var(--ink-3); }
+.flow .fl-n { font-size: 25px; font-weight: 800; letter-spacing: -0.045em; }
+.flow .fl-n.sm { font-size: 20px; }
+.flow .fl-s { font-size: 13px; font-weight: 500; }
+.flow .fl-down text { fill: var(--neg); }
+.flow .fl-kept text { fill: var(--pos); }
+.flow .fl-on text { fill: #F3EDE0; }                 /* on the cobalt ribbon, in both themes */
+.flow .fl-node { fill: var(--ink); }
+.flow .fl-seg { fill: var(--ink); opacity: 0.07; }
+.flow .fl-kept { fill: #1B35F5; }
+.flow path.fl-spent { fill: var(--hot); }
+.flow .fl-hatch-bg { fill: var(--ink); opacity: 0.05; }
+.flow .fl-hatch-ln { stroke: var(--ink); stroke-width: 1; opacity: 0.28; }
+.flow-rows { display: none; }
+/* The stacked drawing: each bar is to scale, the full width being revenue, and
+   its labels sit under it. Nothing is set inside a bar, so no part is ever
+   widened to hold its words. */
+.fr-row + .fr-row { margin-top: var(--s3); }
+.fr-bar { display: flex; gap: 2px; height: 24px; }
+.fr-bar i { flex: 0 1 0; min-width: 2px; }
+.fr-key { display: flex; flex-wrap: wrap; gap: 2px var(--s4); margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.fr-key span { display: inline-flex; align-items: baseline; gap: 6px; }
+.fr-key i { flex: none; align-self: center; width: 10px; height: 10px; }
+.fr-key b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.fr-key em { font: 500 12px var(--mono); font-style: normal; color: var(--pos); }
+.fr-key .down em { color: var(--neg); }
+:is(.fr-bar, .fr-key) .seg { background: var(--ink); }
+:is(.fr-bar, .fr-key) .s1 { background: color-mix(in srgb, var(--ink) 80%, transparent); }   /* every shade holds 3:1 against the page */
+:is(.fr-bar, .fr-key) .s2 { background: color-mix(in srgb, var(--ink) 66%, transparent); }
+:is(.fr-bar, .fr-key) .s3 { background: color-mix(in srgb, var(--ink) 56%, transparent); }
+:is(.fr-bar, .fr-key) .s4 { background: color-mix(in srgb, var(--ink) 48%, transparent); }
+:is(.fr-bar, .fr-key) .kept { background: #1B35F5; }
+:is(.fr-bar, .fr-key) .spent { background: var(--hot); }
+:is(.fr-bar, .fr-key) .hatch { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--ink) 60%, transparent) 0 1.5px, color-mix(in srgb, var(--ink) 10%, transparent) 1.5px 4px); }
+/* The SVG scales with its box (1124 units wide). Under 1040px a 12-unit label
+   drops below 11px on screen (it was 6.9px at 768), so the bars take over. */
+@container (max-width: 1039px) {
+  .flow svg { display: none; }
+  .flow-rows { display: block; }
+}
+
+/* ── depth: folded at a glance, one press away ────────────────────────────── */
+details.more { margin-top: var(--s5); }
+details.more + .ipo-list { margin-top: var(--s5); } /* the summary's border sat on the list's top rule */
+details.more > summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px;
+  font-size: var(--fs-base); font-weight: 600; border: 1px solid currentColor; padding: 8px 12px;
+}
+details.more > summary::-webkit-details-marker { display: none; }
+/* The mono plus sat 1.25px under the label's cap-height centre. */
+details.more > summary::before { content: "+"; font: 500 15px var(--mono); translate: 0 -1.25px; }
+details.more[open] > summary::before { content: "−"; }
+details.more > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+details.more > :not(summary) { margin-top: var(--s4); }
+.pl-dark details.more p { font-family: var(--read); font-size: 17px; line-height: 1.55; max-width: 44em; color: color-mix(in srgb, currentColor 84%, transparent); }
+
+/* ── key financials ───────────────────────────────────────────────────────── */
+.figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.figs > div { border-top: 1px solid color-mix(in srgb, currentColor 32%, transparent); padding: 14px 20px 26px 0; }
+.figs b { display: block; font-size: clamp(44px, 6vw, 84px); font-weight: 800; line-height: 0.98; letter-spacing: -0.065em; margin: 8px 0 6px; font-variant-numeric: tabular-nums; }
+/* The brief's table: figure and period on the left, the value right-aligned
+   in tabular figures, the change beside it. Rules divide rows; no boxes. */
+/* The rule belongs to the row, not the cell: drawn on a cell it took the
+   cell's colour, so a red change or a dimmed dash tinted its stretch of it. */
+/* The header rule keeps its old tint: 45% of the header labels' own 68% ink. */
+/* One baseline a row: label, period, figure, change. 12 + 20 + 12 is a 44px row. */
+/* A word space sits before the period (4.25px at 17px) so the name reads as two words; the margin makes up the 12. */
+
+/* ── scorecard ────────────────────────────────────────────────────────────── */
+/* The well a column stands in. The brief's scorecard is a scale now (brief.css);
+   the S-1 read's quarter columns still stand in this. */
+.sc-well { height: 250px; display: flex; align-items: flex-end; margin-bottom: 10px; border-bottom: 1px solid var(--rule); }
+
+/* ── hindsight and the record ─────────────────────────────────────────────── */
+.pl-h .tag-box { vertical-align: middle; margin-left: var(--s4); letter-spacing: 0; }
+.hs { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s8); align-items: end; }
+.hs > :only-child { grid-column: 1 / -1; }
+.hs-run .runbars { height: 220px; gap: 10px; margin: var(--s3) 0 0; border-bottom: 1px solid var(--rule); }
+.hs-run .runbars i { background: var(--ink); }
+.hs-run .runbars .now i { background: var(--pos); }
+.rec { list-style: none; border-top: 1px solid var(--rule); }
+.rec a { display: grid; grid-template-columns: 34px minmax(140px, 240px) minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--hair); }
+.rec i { font: 500 var(--fs-2xs) var(--mono); font-style: normal; color: var(--ink-3); }
+.rec b { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
+.rec span { font-family: var(--read); font-size: var(--fs-md); color: var(--ink-2); min-width: 0; text-wrap: pretty; }   /* pretty: no one-word last line */
+/* The arrow sits on the title's first line when the row grows to two or
+   three: (19px title x 1.6 line - 13px icon) / 2. The phone rule below
+   resets it for its 24px line. */
+.rec svg { align-self: start; margin-top: 8.7px; color: var(--ink-3); }
+@media (hover: hover) { .rec a:hover b { color: var(--pos); } }
+@media (max-width: 760px) {
+  .hs { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }   /* 1fr let the table's width push the column past a 320 screen */
+  .hs-run .runbars { height: 140px; }
+  .rec a { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 2px 12px; }   /* 36: "xviii" at 12px; titles line up with the section heads */
+  .rec span { grid-column: 2; grid-row: 2; }
+}
+
+/* ── home ─────────────────────────────────────────────────────────────────── */
+.pl-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: var(--s4); }
+/* The ask is the page's headline: a sentence with three blanks in it. */
+.hm-ask {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 0.26em;
+  font: 800 clamp(34px, 6.2vw, 76px)/1.08 var(--disp); letter-spacing: -0.055em; margin: var(--s3) 0 var(--s3);
+}
+.hm-ask :is(input, select) {
+  font: inherit; letter-spacing: inherit; color: var(--pos); background: none; margin: 0; padding: 0 0.06em;
+  border: 0; border-bottom: 0.08em solid var(--ink); border-radius: 0; appearance: none; -webkit-appearance: none;
+}
+.hm-ask input { width: 2.9em; min-width: 2.4em; max-width: 100%; field-sizing: content; text-transform: uppercase; }
+/* The empty field reads as empty: a lowercase hint, light, where a grey "AAPL" in the
+   value's own weight read as a filled-in value. */
+.hm-ask input::placeholder { color: var(--ink-3); font-weight: 300; text-transform: none; opacity: 1; }
+.hm-ask select { cursor: pointer; }
+.hm-ask option { font: 400 16px var(--ff); letter-spacing: 0; color: var(--ink); background: var(--surface); }
+/* No margin of its own: the ask's column gap spaces it inline, and wrapped it starts
+   on the column's edge (it sat 4.2px in at 1440, 3px at 768). */
+.hm-go {
+  align-self: center; display: inline-flex; align-items: center; gap: 10px; margin-left: 0;
+  font: 700 clamp(17px, 1.6vw, 21px)/1 var(--disp); letter-spacing: -0.02em;
+  background: var(--ink); color: var(--bg); padding: 15px 22px;
+  transition: opacity var(--dur-2) var(--ease-out-quart);
+}
+@media (hover: hover) { .hm-go:hover { opacity: .88; } }
+.hm-go:disabled { opacity: .4; cursor: default; }
+.hm-fine { font-family: var(--read); font-size: var(--fs-lg); color: var(--ink-2); }
+.hm-fine button { text-decoration: underline; text-underline-offset: 3px; }
+.hm-why { font-family: var(--read); font-size: var(--fs-lg); color: var(--ink-2); max-width: 44em; margin-top: var(--s3); }
+.hm .gen-sheet { border-color: var(--rule); }
+.hm .gs-sub { border-color: var(--hair); }
+.hm-mkt { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: var(--s7) 0 0; }
+.hm-mkt b { font-size: 24px; }
+/* A strip that wraps draws its divider across the row, not under the one cell that
+   wrapped: each cell's line runs the strip's width and the strip clips it. The first
+   row's line falls on the strip's own rule, outside the clip. */
+.glance.hm-mkt { overflow: clip; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }   /* over the 900px two-column rule: three fit one row at 768 */
+/* :nth-child(n) outweighs the 900px rule that borders the third cell alone. align-content
+   keeps a short cell's figure up on its label: stretched flex lines pushed the yield's
+   figure 8px below the S&P's when "last full quarter" wrapped. */
+.glance.hm-mkt > div:nth-child(n) { position: relative; border-top: 0; align-content: start; }
+.glance.hm-mkt > div::before { content: ""; position: absolute; top: -1px; left: -100vw; right: -100vw; border-top: 1px solid var(--hair); }
+.hm-latest { font-size: clamp(26px, 3.4vw, 44px); line-height: 1.02; letter-spacing: -0.05em; max-width: 22em; margin-bottom: var(--s5); }
+.hm-latest button { text-align: left; font: inherit; letter-spacing: inherit; }
+@media (hover: hover) { .hm-latest button:hover { color: var(--gr, var(--pos)); } }
+
+/* Top Five: paper columns on the inverted plate, each as tall as its market value. */
+.tfive { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; height: 420px; align-items: end; }
+.tfive > * {
+  height: var(--h, 46%); min-width: 0; background: var(--bg); color: var(--ink); padding: 14px 16px; text-align: left;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform var(--dur-2) var(--ease-out-quart);
+}
+@media (hover: hover) { .tfive > a:hover { transform: translateY(-6px); } }
+.tfive > [aria-disabled] { opacity: .6; }
+.tfive > a:focus-visible { outline: 2px solid var(--bg); outline-offset: 3px; }
+.tfive .pl-lab { color: var(--ink-3); }
+.tfive b { display: block; font-size: clamp(30px, 3.8vw, 56px); font-weight: 800; line-height: 0.85; letter-spacing: -0.06em; }
+.tf-co { display: block; font-family: var(--read); font-size: var(--fs-base); margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tf-go { display: flex; align-items: center; gap: 6px; font-size: var(--fs-sm); font-weight: 600; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--ink); }
+/* The card a quarter behind the others says why, in its label, so the five
+   tickers keep one baseline. */
+.tf-lag { display: block; }
+
+.hm-cal { list-style: none; columns: 2; column-gap: var(--s9); border-top: 1px solid var(--rule); }
+/* The day column fits "FRI 04" at the 12px phone label size; 34px clipped "TODAY". */
+.hm-cal li { display: grid; grid-template-columns: 48px 62px minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--hair); break-inside: avoid; }
+.hm-cal .tk { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; font-size: 17px; font-weight: 800; letter-spacing: -0.03em; justify-self: start; }
+@media (hover: hover) { .hm-cal .tk:hover { color: var(--pos); } }
+.hm-cal .n { font-family: var(--read); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); grid-column: 3; }
+.hm-cal li > .n:only-child { grid-column: 1 / -1; }   /* the "nothing scheduled" line, not a week with one company */
+.hm-cal :is(.d, .tm) { font: 500 var(--fs-2xs) var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); }
+.hm-cal .un { color: var(--ink-3); }
+.hm-cal .held .tk { color: var(--pos); }
+.hm-cal .held .n { color: var(--ink); }
+
+.hm-plan { width: 100%; max-width: 900px; border-collapse: collapse; margin-bottom: var(--s6); }
+.hm-plan :is(th, td) { padding: 11px 0; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: baseline; }
+.hm-plan th { font: 500 var(--fs-2xs) var(--mono); letter-spacing: 0.07em; text-transform: uppercase; border-bottom-color: var(--rule); }
+.hm-plan tbody th { font-family: var(--read); font-size: 17px; font-weight: 400; letter-spacing: 0; text-transform: none; padding-right: 16px; border-bottom-color: var(--hair); }
+.hm-plan :is(th, td):nth-child(n+2) { width: 22%; }
+/* The Free column ran into Pro on a phone ("line by lineEvery section"). */
+.hm-plan td:nth-child(2) { padding-right: var(--s3); }
+.hm-plan td:nth-child(n+2) { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
+.hm-plan td:nth-child(2):not(:last-child) { color: var(--ink-3); font-weight: 500; }
+.hm-used { height: 12px; max-width: 900px; background: color-mix(in srgb, var(--ink) 10%, transparent); margin-bottom: var(--s5); }
+.hm-used i { display: block; height: 100%; min-width: 2px; background: var(--pos); }
+
+@media (max-width: 900px) {
+  .tfive { grid-template-columns: 1fr; height: auto; gap: 8px; }
+  .tfive > * { height: auto; flex-direction: row; align-items: baseline; gap: 14px; }
+  .tfive > * > span:last-child { flex: 1; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; align-items: baseline; }
+  .tfive b { font-size: 28px; }
+  .tf-go { grid-column: 1 / -1; }
+  .hm-cal { columns: 1; }
+}
+@media (max-width: 560px) {
+  .hm-go { width: 100%; justify-content: center; margin: var(--s3) 0 0; }
+  .hm-cal li { grid-template-columns: 48px 60px minmax(0, 1fr) auto auto; gap: 8px; }
+  .hm-plan tbody th { font-size: 15px; }
+  .hm-plan td:nth-child(n+2) { font-size: 16px; }
+  /* One pitch for the row: the label wraps here, the value beside it does not. */
+  .hm-plan :is(tbody th, td) { line-height: 22px; }
+}
+
+@media (max-width: 900px) {
+  .pl-head { grid-template-columns: 1fr; gap: var(--s4); }
+  .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .glance > div:nth-child(n+3) { border-top: 1px solid var(--hair); }
+  .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  /* The period drops under its label; the row keeps one baseline on the label's line. */
+}
+@media (max-width: 620px) {
+  .sc-well { height: auto; display: block; border: 0; margin-bottom: 6px; }
+  .pl-depth { margin-left: 0; width: 100%; }
+}
+
+@media print {
+  .app-shell > main { margin-left: 0; }
+  /* The plates are the brief: a free plan prints the gate, not them. See the
+     print block in global.css for why this gate is CSS and stays that way. */
+  :root[data-plan="free"] .pl { display: none !important; }
+  .pl-dark { background: none; color: #000; margin-inline: 0; padding-inline: 0; border-top: 1px solid #000; --pos: #000; --neg: #000; }
+  /* Paper is wide enough for the ribbons, and the stacked bars are drawn with
+     backgrounds a printer drops. */
+  .flow svg { display: block; }
+  .flow-rows { display: none; }
+  /* Bars are data, not decoration: print them. */
+  .runbars i, .brg i b, .q-bar, .hm-used i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .rec svg { display: none; }
+  details.more > summary { display: none; }
+  details.more::details-content { content-visibility: visible; display: block; }
+}
+
+/* ── fixes carried with the redesign ──────────────────────────────────────── */
+/* The hero's ticker field and its two selects showed no change on focus. */
+:is(input, select, textarea):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+/* The plan comparison ran 12px past a 320px screen. */
+@media (max-width: 400px) {
+  .cmp { table-layout: fixed; }
+  .cmp th, .cmp td { padding-inline: 6px; overflow-wrap: break-word; }
+  /* "Current plan" ran 3px into the Pro column. */
+  .plan-cta .btn { max-width: 100%; white-space: normal; height: auto; min-height: 28px; padding-block: 6px; line-height: 1.2; text-align: center; }
+}
+@media (max-width: 400px) and (any-pointer: coarse) { .plan-cta .btn { min-height: 44px; } }
+/* A borderless button lines up with the column text above it, not with an
+   invisible box. */
+/* The quiet "Current plan" sits flush with its column's text, not 12px in. */
+.plan-cta .btn-q { padding-inline: 0; border-inline-start-width: 0; justify-content: flex-start; text-align: left; }
+/* A sentence, not a figure: it used to sit right-aligned in a key-value row. */
+.kv-note { padding: 7px 0; border-bottom: 1px solid var(--hair); font-size: var(--fs-sm); color: var(--ink-2); }
+.kv-note span { display: block; color: var(--ink-3); }
+.kv-note + .grades { margin-top: 0; border-top: 0; }   /* the note's rule is the one between them */
+
+/* ── IPO filings ──────────────────────────────────────────────────────────── */
+.ipo-find { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); margin-top: var(--s6); }
+.ipo-find input {
+  flex: 1 1 320px; min-width: 0; background: none; border: 0; border-bottom: 4px solid var(--ink); border-radius: 0;
+  font: 800 clamp(24px, 3.4vw, 44px)/1.2 var(--disp); letter-spacing: -0.05em; color: var(--pos); padding: 0 0 4px;
+}
+.ipo-find input::placeholder { color: color-mix(in srgb, var(--ink) 30%, transparent); }
+.ipo-find .hm-go { margin-left: 0; }
+.ipo-list { border-top-color: var(--rule); }
+.ipo-list b { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
+.ipo-row .val em { font-family: var(--disp); font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
+.ipo-row .val em.dim { font-family: var(--mono); letter-spacing: 0; }
+.pl .ipo-lede { font-family: var(--read); font-size: clamp(20px, 2.2vw, 27px); line-height: 1.4; max-width: 34em; }
+.pl .ipo-lede b { font-family: var(--disp); font-size: 1em; font-weight: 800; letter-spacing: -0.03em; }
+/* S-1 sections run to the page column's right edge, as the plates above do;
+   reading text keeps its measure inside them. */
+.ipo-doc { max-width: none; }
+.ipo-doc :is(p, blockquote, .lens, .wasnow) { max-width: var(--measure); }
+.ipo-doc .colophon { max-width: none; padding-right: max(0px, calc(100% - var(--measure))); }   /* its rule runs the column, its text keeps the measure */
+/* The offer plate: its figure cells carried 26px of padding under the last
+   row, so the plate read 28px of ground above its ink and 87-99px below.
+   The gap moves between rows, and the top takes the plate's bottom padding. */
+.ipo-offer { padding-block: var(--s9) var(--s8); }   /* ink lands 52px from the top and 45-57px from the bottom */
+.ipo-offer .figs { row-gap: 26px; }
+.ipo-offer .figs > div { padding-bottom: 0; }
+/* One locked plate: each Pro section a row, one button under them. */
+.ipo-locked ul { list-style: none; margin: 0 0 var(--s5); border-top: 1px solid var(--hair); }
+.ipo-locked li { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: var(--s2) var(--s6); padding: var(--s3) 0; border-bottom: 1px solid var(--hair); }
+.ipo-locked li b { font-size: var(--fs-md); font-weight: 600; letter-spacing: -0.015em; }
+.ipo-locked li span { font-size: var(--fs-base); line-height: 1.5; color: var(--ink-2); max-width: var(--measure); }
+@media (max-width: 700px) { .ipo-locked li { grid-template-columns: minmax(0, 1fr); } }
+.brg > div { display: grid; grid-template-columns: minmax(120px, 300px) minmax(0, 1fr) 96px; gap: var(--s4); align-items: center; padding: 8px 0; border-bottom: 1px solid var(--hair); }
+.brg > .edge { border-bottom-color: var(--rule); }
+.brg span { font-size: var(--fs-base); color: var(--ink-2); }
+.brg .edge span { color: var(--ink); font-weight: 700; }
+.brg i { display: block; height: 22px; }
+.brg i b { display: block; height: 100%; min-width: 2px; }
+.brg .pos { background: #1B35F5; }
+.brg .neg { background: var(--hot); }
+.brg .flat { background: var(--ink); }
+.brg .hatch { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--ink) 55%, transparent) 0 1px, color-mix(in srgb, var(--ink) 8%, transparent) 1px 6px); }
+.brg em { font: 500 var(--fs-base) var(--mono); font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+.brg .edge em { font-weight: 600; }
+.figs.txt b { font-size: clamp(26px, 3.2vw, 46px); line-height: 1.05; letter-spacing: -0.05em; }
+.qcols { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 10px; margin-top: var(--s6); }
+.qcols .sc-well { height: 220px; }
+.q-bar { width: 100%; min-height: 2px; background: var(--ink); }
+.qcols b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -0.04em; margin-top: 4px; }
+.qcols small { font: 500 var(--fs-2xs) var(--mono); }
+.qcols .pl-lab { min-height: 2.8em; }
+/* The columns are a drawing; the table is what a screen reader gets. On a
+   wide screen it is kept in the accessibility tree and clipped from view. */
+.q-table { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 900px) {
+  .qcols { display: none; }
+  .q-table { position: static; width: 100%; height: auto; overflow: visible; clip-path: none; white-space: normal; margin-top: var(--s5); }
+  .brg > div { grid-template-columns: minmax(0, 1fr) 96px; gap: 4px var(--s3); }
+  .brg i { grid-column: 1 / -1; grid-row: 2; height: 14px; }
+}
+@media print {
+  .qcols { display: none; } .q-table { position: static; width: 100%; height: auto; clip-path: none; white-space: normal; }
+  .brg .pos, .brg .neg { background: #000; }
+}
+
+/* The calendar's footer line and its watchlist key (once shared with the home page). */
+.wire-foot { display: flex; align-items: baseline; gap: 12px; padding-top: var(--s3); margin-top: var(--s2); border-top: 1px solid var(--hair); font-size: var(--fs-sm); color: var(--ink-3); }
+.wire-foot > :last-child { margin-left: auto; }
+.held-key { display: inline-flex; align-items: center; gap: 6px; }
+.held-key i { width: 10px; height: 10px; background: var(--brand-bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 35%, transparent); display: block; }
+
+/* ── page heads on the list views ─────────────────────────────────────────── */
+.page-head h1 { font-size: clamp(40px, 5.4vw, 72px); line-height: 0.92; letter-spacing: -0.06em; }
+.page-head p { font-family: var(--read); font-size: var(--fs-lg); line-height: 1.5; }
+
+/* ── how a brief is built ─────────────────────────────────────────────────── */
+/* A document page: a sans heading over reading-serif paragraphs at a measure
+   of about 65 characters. Sections open on a hairline, nothing boxed. */
+.method { padding-bottom: var(--s9); }
+.method section { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 40rem); gap: var(--s4) var(--s8); padding: var(--s6) 0; border-bottom: 1px solid var(--hair); }
+.method h2 { font-size: var(--fs-xl); line-height: 1.15; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
+.method p { grid-column: 2; font-family: var(--read); font-size: var(--fs-lg); line-height: 1.6; color: var(--ink-2); text-wrap: pretty; margin: 0; }
+.method a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .method section { grid-template-columns: 1fr; }
+  .method p { grid-column: 1; }
+}
+.rule-head h2 { font-size: var(--fs-2xl, 26px); letter-spacing: -0.04em; }
+/* A 2.6% share is too narrow for its own label on a phone. Each block is at least as wide
+   as its longest word ("GENERATION" was clipped at a flat 86px); a row that cannot hold
+   every block wraps rather than clip a label or scroll sideways. */
+/* The inverted plate bleeds by 100vw, which counts a classic scrollbar's
+   width: 8px of sideways scroll in Chromium on Windows. Clip, not hidden, so
+   sticky children keep working. */
+.app-shell > main { overflow-x: clip; }
+
+/* Links that used to be buttons keep their row layout. */
+.ipo-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto auto 14px; gap: var(--s4); align-items: center; width: 100%; padding: 12px 0; border-bottom: 1px solid var(--hair); text-align: left; color: inherit; }
+@media (hover: hover) { .ipo-list a:hover { background: var(--hover); padding-inline: 10px; } }
+@media (max-width: 700px) {
+  .ipo-list a, .ipo-list a.ipo-row { grid-template-columns: minmax(0, 1fr) auto 14px; gap: var(--s3); }
+  /* A filing row folds to two lines rather than cut the name: the whole name, then the
+     ticker with the deal's value across from it. */
+  .ipo-list a.ipo-row { grid-template-areas: "name name go" "tk val ."; row-gap: 4px; align-items: start; }
+  .ipo-row .who { display: contents; }
+  .ipo-row .who b { grid-area: name; white-space: normal; text-wrap: pretty; line-height: 26px; }
+  .ipo-row .tk { grid-area: tk; align-self: baseline; }
+  .ipo-row .val { grid-area: val; align-self: baseline; }
+  .ipo-row > svg { grid-area: go; align-self: start; margin-top: 6px; } /* centred on the name's first line, as in the record */
+}
+.skip { position: absolute; left: 8px; top: -60px; z-index: 100; background: var(--ink); color: var(--bg); padding: 10px 14px; font-weight: 600; }
+.skip:focus { top: 8px; }
+.pl-id .btn { font: 600 var(--fs-sm) var(--ff); letter-spacing: 0; text-transform: none; }
+.pl-top > .pl-lab + .glance { margin-top: var(--s2); }
+
+.kvs .kv b { font-size: var(--fs-md); }
+@media print {
+  .rec-pl { display: block; }
+}
+
+/* Roman numerals up to xviii need a fixed column or the titles stagger. */
+.rail-toc .contents a i { width: 30px; }
+.rail-toc .contents a { gap: 4px; }
+/* List views start as far down as the plates do. */
+.page-head { padding-top: var(--s8); }
+@media (max-width: 860px) { .pl-top, .page-head { padding-top: var(--s6); } }
+
+/* Fundamentals: two short tables, the basis of each figure under its name. */
+table.fig.fund + table.fig.fund { margin-top: var(--s6); }
+table.fig.fund td:last-child { font-size: var(--fs-md); font-weight: 600; vertical-align: top; }
+/* Segment share: a hairline bar under the percent, ink on the recessed well. */
+.share-bar { display: block; width: 72px; height: 3px; margin: 6px 0 0 auto; background: var(--sunken); }
+.share-bar i { display: block; height: 100%; background: var(--ink); }
+@media print { .share-bar { border: 1px solid var(--ink); } }
+
+/* Touch targets. A 26px control is fine under a cursor and too small under a
+   thumb: WCAG 2.2 sets 24px as the floor, and Apple and WCAG 2.5.5 ask for
+   44, which every button here meets. Sized here rather than at each call site
+   so nothing gets missed, and scoped to any-pointer: coarse (any screen you
+   can touch, whatever its width) so a laptop driven by a mouse keeps the
+   compact scale, zoomed in or not.
+   This block sat near the top of global.css until Nov 2026, and every control
+   defined below it (chips, toggles, theme and avatar buttons, menus, footer
+   links) quietly kept its desktop size on a phone. Keep it last. */
+@media (any-pointer: coarse) {
+  .btn { height: 44px; padding: 0 18px; }
+  .btn-sm { height: 44px; padding: 0 14px; font-size: 13px; }
+  .chip { height: 44px; padding: 0 14px; }
+  .wk .chip { width: 44px; }
+  .wk-nav .chip { height: 44px; min-width: 44px; }
+  /* The square repeats down every list, so it stays 32px to the eye and
+     takes 44px of the thumb. */
+  .watch { position: relative; width: 32px; height: 32px; font-size: 15px; }
+  .watch::after { content: ""; position: absolute; inset: -7px; } /* from the padding box: 30 + 14 = 44 */
+  .seg button { height: 44px; padding: 0 16px; }
+  .seg-sm button { height: 44px; padding: 0 12px; font-size: 12.5px; }
+  .menu button, .menu a { min-height: 44px; }
+  .avatar, .theme-btn { width: 44px; height: 44px; }
+  .bar > a:first-child { min-height: 44px; display: inline-flex; align-items: center; }
+  .foot ul a, .foot ul button { padding: 10px 0; min-height: 44px; display: inline-flex; align-items: center; }
+  .linky { display: inline-block; padding: 4px 0; }
+  .rule-head a, .rule-head button { min-height: 44px; display: inline-flex; align-items: center; padding: 0; margin: 0; }
+  .modal-x { width: 44px; height: 44px; }
+  /* No hover on a touch screen, so a press shows instead. */
+  :is(.rec a, .ipo-list a, .ipo-list button, .menu button, .menu a, .menu-list button, .menu-list a, .contents a, .sheet-foot a, .navstrip a, .secbar-at):active,
+  :is(.five, .shelf, .arc-grid) > *:active, table.fig tbody tr:active, .wl tbody tr:active { background: var(--hover); }
+  details.more > summary:active { background: var(--ink); color: var(--bg); }
+  .pl-dark details.more > summary:active { background: var(--bg); color: var(--ink); }
+  details.more > summary, .foot-brand > button { min-height: 44px; }
+  .ipo-find input, .hm-ask :is(input, select) { min-height: 44px; }
+  .add-row { --fh: 44px; }   /* the Add button's touch height */
+  /* Under 16px, iOS Safari zooms the page when a field takes focus. */
+  .cal-find input, .input, .period select { height: 44px; font-size: 16px; }
+}
+
+/* At 320 the header ran 8px past the screen (more under a thumb, where the
+   theme button is 44 wide). Tighter button padding there, not a hidden one. */
+/* 44px buttons in a 52px bar left 4px, and the focus ring needs 4. */
+@media (max-width: 860px) and (any-pointer: coarse) {
+  .bar { height: 60px; }
+  .navstrip { top: 60px; }
+  .cal-tools { top: 105px; }
+}
+/* One gap between every header button, not one outside the sign-in pair and another inside. */
+.bar-r .who { gap: inherit; }
+@media (max-width: 380px) {
+  .bar-r { gap: var(--s1); }
+  .bar-r .btn-sm { padding-inline: 8px; }
+}
+@media (max-width: 360px) {
+  .bar-r { gap: 2px; }
+  .bar-r .btn-sm { padding-inline: 6px; }
+}
+
+/* No lone last word. Short cells and links balance their lines ("Disclosures, /
+   terms, privacy", "3 a quarter" whole); paragraphs only avoid the widow. */
+@supports (text-wrap: balance) {
+  :is(.cmp, .hm-plan) :is(th, td), .foot ul :is(a, button), .pl-lab { text-wrap: balance; }
+}
+@supports (text-wrap: pretty) {
+  .empty p, .lede-p, .foot p { text-wrap: pretty; }
+}
+
+/* ── phone: 700px and down ────────────────────────────────────────────────────
+   Width decides the layout, so a reader at 400% zoom on a laptop gets this
+   too; pointer type only decides target sizes (the block above). Nothing is
+   removed here, only moved: the theme and Log in go into the Sign up panel,
+   the brief's contents into a sheet. Keep 700 in step with usePhone (ui.jsx). */
+@media (min-width: 701px) { .ph-only { display: none !important; } }
+@media (max-width: 700px) {
+  .ph-hide { display: none !important; }
+  /* The bar scrolls away; the 44px strip under it (or the brief's section
+     bar) is the one sticky layer, so anything that sticks below it uses
+     --header-h. */
+  :root { --header-h: 45px; }
+  .bar { position: static; height: 48px; }
+  .navstrip { top: 0; }
+  .navstrip.on-brief { display: none; }
+  /* A jump lands the section's top rule under the bar's own bottom border
+     (44 to 45), so the two read as one rule with no strip between. */
+  .pl, .doc section { scroll-margin-top: 44px; }
+  /* A 44px box filled the 48px bar edge to edge. The button reads at 36px
+     and its hit area reaches 44. */
+  .bar .btn-sm, .bar .avatar { position: relative; height: 36px; }
+  .bar .avatar { width: 36px; }
+  .bar :is(.btn-sm, .avatar)::after { content: ""; position: absolute; inset: -5px; } /* 34px padding box + 10 = 44 */
+  /* Type floor: no text under 12px, and reading text a size up. The two
+     small tokens carry most labels; the rest were set by hand. */
+  :root { --fs-2xs: 12px; --fs-xs: 12px; }
+  .cal-co { font-size: 12px; }
+  .doc p:not(.colophon, .kv-note), .rows p { font-size: clamp(17px, 4.4vw, 19px); line-height: 1.55; }
+  /* A section is a jump target, not a control: no ring around all of it. */
+  .pl:focus, .doc section:focus { outline: none; }
+}
+
+@media (max-width: 700px) {
+  /* Tables with three or four columns stack: a block a row. The name and its
+     note run full width, then the figures in one row, each under its own label
+     (data-label). Four columns do not fit 360 without cutting a figure. */
+  table.fig.stk, .stk :is(tbody, tr, td) { display: block; }
+  .stk thead { display: none; }
+  .stk tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2) var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--hair); }
+  .stk tr:not(:has(> td:nth-child(4))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  table.fig.stk td { padding: 0; border: 0; text-align: left; white-space: normal; }
+  .stk td.n { grid-column: 1 / -1; font-size: var(--fs-md); }
+  .stk td.n .sub { font-size: var(--fs-base); margin-top: var(--s1); }
+  .stk td.w { grid-column: 1 / -1; font-family: var(--ff); }   /* words, not a figure: a row of its own */
+  .stk td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 2px; font: 500 var(--fs-2xs)/1.4 var(--mono); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--ink-3); }
+  /* A section reads label, heading, then its button; the bar put the button
+     between the label and the heading it belongs to. */
+  .pl:has(> .pl-bar) { display: flex; flex-direction: column; }
+  .pl:has(> .pl-bar) > * { order: 3; }
+  .pl-bar { display: contents; }
+  .pl-bar > .pl-lab { order: 0; }
+  .pl > .pl-bar + h2 { order: 1; margin-top: var(--s3); margin-bottom: 0; }
+  .pl-bar > .btn { order: 2; align-self: flex-start; margin: var(--s4) 0 var(--s6); }
+  /* The S-1 "table as printed" ran 407px into a 328px column on its nowrap
+     headers; the headers wrap, the figures never do. */
+  .more table.fig th { white-space: normal; text-wrap: balance; vertical-align: bottom; }
+  /* A two-line headline link was 43px tall; the whole row is its target. */
+  .heads li { position: relative; }
+  .heads li a::after { content: ""; position: absolute; inset: 0; }
+  /* Flag rows: the label sits over its quote and the quote takes the full
+     width, not what is left beside a 64px label column. */
+  .rows > div { flex-direction: column; gap: var(--s1); }
+  .rows b.lv { width: auto; padding-top: 0; }
+
+  /* Wide tables: the first column stays put, the rest scroll under it, and a
+     shade at the right edge says there is more until you reach the end. */
+  .tscroll {
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    background:
+      linear-gradient(to left, var(--bg) 40%, transparent) right / 32px 100% no-repeat local,
+      linear-gradient(to left, color-mix(in srgb, var(--ink) 14%, transparent), transparent) right / 12px 100% no-repeat scroll;
+  }
+  .tscroll::-webkit-scrollbar { display: none; }
+  .tscroll > table.fig { display: table; overflow: visible; }
+  .tscroll table.fig :is(th, td):first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); padding-right: var(--s3); white-space: nowrap; }
+
+  /* The record folds to two lines; the arrow centres on the title's first. */
+  .rec a { padding-block: var(--s3); }
+  .rec b { line-height: 24px; }
+  .rec svg { align-self: start; margin-top: 5.5px; }
+}
+
+@media (max-width: 700px) {
+  /* Three rows of tools are ~180px; pinned, they took a fifth of the screen from a week
+     that already scrolls sideways. They stay at the top of the page instead. */
+  .cal-tools { position: static; }
+  /* A filter row scrolls sideways and cuts its last option, rather than
+     squeezing four labels into the width. */
+  .toolbar > .seg { width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .toolbar > .seg::-webkit-scrollbar { display: none; }
+  .toolbar > .seg button { flex: 1 0 auto; min-width: 44px; padding: 0 12px; }
+  /* Both archive rows end on the column's right edge, not where their content runs out. */
+  .toolbar > .period { flex: 1 1 100%; }
+  .period > select { flex: 1 1 auto; }
+  /* Archive: one brief per row. */
+  .arc-grid { grid-template-columns: minmax(0, 1fr); }
+  /* Plans: three columns in 358px squeezed each note to five or six lines. Each row
+     becomes the feature (name and note) full width, then Free and Pro side by side
+     under it, each value labelled, the brief's .stk pattern. The head keeps both
+     plans side by side, Pro on its tint, and the renewal terms run under them. */
+  .cmp, .cmp :is(thead, tbody, th, td) { display: block; }
+  .cmp colgroup, .cmp thead th:first-child { display: none; }
+  .cmp tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cmp :is(th, td, th.v, td.v) { width: auto; padding: 0; }   /* :is() takes td.v's weight, over the 30% columns */
+  .cmp :is(th, td):first-child { grid-column: 1 / -1; }
+  .cmp thead th.v { padding: var(--s3) 0 var(--s4); }
+  .cmp thead th.v:last-child { padding-inline: var(--s3); background: var(--brand-bg); }
+  .cmp tbody tr:not(.grp-row) > td:first-child { padding: var(--s3) 0 var(--s2); border-bottom: 0; }
+  .cmp tbody td.v { padding: 0 0 var(--s3); }
+  .cmp tbody td.v:last-child { padding-left: var(--s3); }   /* on the Pro head's text edge */
+  .cmp td.v::before { content: attr(data-label); display: block; margin-bottom: 2px; font: 500 var(--fs-2xs)/1.4 var(--mono); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--ink-3); }
+  .cmp .grp-row td { padding: var(--s7) 0 var(--s2); }
+  .cmp .plan-renew { display: grid; }
+  .cmp .plan-renew td { padding: var(--s3) 0 var(--s4); }
+  .rowsub { max-width: none; }
+  /* Top Five: a rail, one company to a card, the next one showing at the edge. Cards are
+     the shelf rail's width (76%), so the two rails on home match. */
+  .tfive {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 76%;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .tfive::-webkit-scrollbar { display: none; }
+  .tfive > * { scroll-snap-align: start; flex-direction: column; align-items: stretch; min-height: 176px; }
+  .tfive > * > span:last-child { display: block; flex: none; }
+}
+
+/* The brief's section bar: where you are on the left, how much to show on the right. */
+/* Numeral, title and the toggle's labels share one baseline: the numeral sits inline in the
+   title's line, and the bar aligns its two items by baseline. The button's 4px top padding
+   puts the title's caps on the bar's centre; the toggle's labels drop 1px inside their
+   buttons so the toggle stays centred (4..40) on that baseline. */
+.secbar {
+  position: sticky; top: 0; z-index: var(--z-sticky);
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3);
+  height: 45px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter);
+  background: var(--bg); border-bottom: 1px solid var(--hair);
+}
+.secbar-at { display: inline-flex; align-items: center; gap: var(--s2); height: 100%; min-width: 0; padding-top: 4px; font-size: var(--fs-base); font-weight: 600; color: var(--ink); }
+.secbar-at > span:not(.sr-only) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.secbar-at i { margin-right: var(--s2); font: 500 12px var(--mono); font-style: normal; color: var(--ink-3); }
+.secbar-at svg { flex: none; color: var(--ink-3); }
+.secbar :focus-visible { outline-offset: -2px; }
+/* Links in a row that clips (the nav strip, the sheet's foot), the section bar's button and
+   the contents rows: a ring drawn on the box itself was clipped or touched the text. It sits
+   inside the row instead, 6px out from the text, clear of the rules above and below. */
+:is(.navstrip a, .sheet-foot a, .secbar-at, .sheet .contents a) { position: relative; }
+:is(.navstrip a, .sheet-foot a, .secbar-at, .sheet .contents a):focus-visible { outline: none; }
+:is(.navstrip a, .sheet-foot a, .secbar-at):focus-visible::before,
+.sheet .contents a:focus-visible::before {
+  content: ""; position: absolute; inset: 8px -6px; outline: 2px solid var(--focus); pointer-events: none;
+}
+.sheet .contents a:focus-visible::before { inset: 4px -6px; }
+/* The control reads at 36px; its buttons reach the bar's full height. */
+/* The segmented control, everywhere: the ring is on the focused button and inside it, so two buttons never
+   look alike under focus and the ring stays clear of whatever rule the control sits near. */
+:is(.seg, .seg-sm) button:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }   /* -4: the ring keeps about 4px from the pressed pill beside it, not 2 */
+.secbar :is(.seg, .seg-sm) { flex: none; margin-left: auto; }
+/* /plans: the label line sat about 1.5px above the button's centre, so the
+   ring cleared the "Save" chip by 1px above and 3px below. Both labels drop
+   1px, the nudge the .secbar switch makes with its 2px top padding. */
+.ph-row .seg button { padding-top: 2px; }
+/* Phones set the chip at 12px, and its caps sat 3.1px from the chip's top and
+   4.0px from its bottom. The chip's padding shifts 0.5px to the top, which
+   centres the caps on their cap height, and the labels drop the same 0.5px, so
+   the chip keeps its place inside the ring (2px either side) and both labels
+   keep one baseline. Marked data-optical in PlansView. */
+@media (max-width: 700px) {
+  .ph-row .seg button { padding-top: 3px; }
+  .ph-row .seg button em[data-optical] { padding-top: 1.5px; padding-bottom: 0.5px; }
+}
+.secbar :is(.seg, .seg-sm) button { height: 30px; padding: 2px 12px 0; font-family: var(--mono); font-size: var(--fs-sm); }   /* the same face as the toggle in the header at 768 and up */
+.secbar :is(.seg, .seg-sm) button::after { content: ""; position: absolute; inset: -7px 0; }
+
+/* Save and watch: one row of two equal buttons under the grade. */
+.pl-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); margin: 0 0 var(--s5); }
+.pl-acts .btn { width: 100%; height: 44px; justify-content: center; padding-inline: var(--s2); font-size: var(--fs-sm); }
+
+/* Where a reader lands at the end of a brief, at every width: the ask for the
+   free account, then the other free briefs. On the chapters' grid: title in the
+   left column, the rest in the reading column, one rule across the content column. */
+.brief-end { display: grid; grid-template-columns: minmax(248px, 1fr) minmax(0, 700px); column-gap: var(--s9); border-top: 1px solid var(--rule); padding: var(--s4) 0 var(--s8); }
+.brief-end > * { grid-column: 2; }
+/* Under the Glance the band starts on the page's left edge, with the panel; under Full it sits in the reading column. */
+.brief-end.be-left { display: block; }
+.brief-end.be-left > :is(p, .be-free) { max-width: 700px; }
+.brief-end p { font-family: var(--read); font-size: var(--fs-lg); line-height: 1.5; color: var(--ink-2); margin-bottom: var(--s4); }
+.be-acts { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.be-free { margin-top: var(--s7); }
+/* Two columns in the reading column, one on a phone; each column opens on its own rule. */
+.be-free ul { list-style: none; margin-top: var(--s2); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s6); }
+.be-free li:nth-child(-n+2) { border-top: 1px solid var(--line-strong); }
+.be-free a { display: flex; align-items: baseline; gap: var(--s3); padding: 10px 0; border-bottom: 1px solid var(--hair); font-size: var(--fs-base); color: var(--ink); }
+.be-free b { flex: none; width: 6ch; font-weight: 600; }
+.be-free a span { flex: 1; min-width: 0; color: var(--ink-2); }
+.be-free i { flex: none; font: 500 var(--fs-xs) var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-3); }
+@media (hover: hover) { .be-free a:hover span { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; } }
+@media (any-pointer: coarse) { .be-free a { min-height: 44px; align-items: center; } }
+@media (max-width: 900px) {
+  .brief-end { display: block; padding-bottom: var(--s8); }
+}
+@media (max-width: 700px) {
+  .be-free ul { grid-template-columns: 1fr; }
+  .be-free li:nth-child(2) { border-top: 0; }
+  .be-acts { display: grid; }
+  .be-acts .btn { width: 100%; height: 44px; justify-content: center; }
+}
+
+/* ── the brief, edited: row headers and quiet lines (chapters and parts are in brief.css) ── */
+/* One quiet sentence where a table would only say "Not provided" three times. */
+.doc p.doc-quiet { font-family: var(--ff); font-size: var(--fs-sm); color: var(--ink-3); }
+/* Row headers: the first cell of a body row is a th, so a screen reader says the
+   row's name with each figure. It keeps the look of the cell it replaced. */
+table.fig th.n { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--hair); font-family: var(--ff); font-size: var(--fs-base); font-weight: 500; letter-spacing: 0; text-transform: none; color: inherit; white-space: normal; }
+table.fig tr:has(> th > .sub) > :is(th, td) { vertical-align: baseline; }
+table.fig.guide th.n { width: 11em; vertical-align: top; }
+/* "Where to read further": a row with nowhere to go is a row, not a link. */
+.reads .reads-row { display: flex; gap: var(--s4); align-items: flex-start; padding: var(--s3) 0; }
+@media (max-width: 700px) {
+  /* The sticky bar opens the same contents list as a sheet; the plate was 1,324px of repeat. */
+  .rec-pl { display: none; }
+  .stk tbody th.n { display: block; grid-column: 1 / -1; padding: 0; border: 0; font-size: var(--fs-md); }
+  .stk th.n .sub { font-size: var(--fs-base); margin-top: var(--s1); }
+  /* The note under a segment's figures: the grid's gap above it, one rule under it. */
+  .stk.seg-t tr:has(+ tr.seg-n) { padding-bottom: 0; border-bottom: 0; }
+  .stk.seg-t tr.seg-n { padding-top: var(--s2); }
+  .stk.seg-t tr.seg-n .sub { margin-top: 0; }
+}
+
+/* Sign-in "or": the label's box is its cap height, so the rules either side meet the
+   middle of the capitals rather than the middle of a taller line box. */
+.auth-or { min-height: calc(var(--fs-2xs) * 1.6); }   /* the row keeps the height it had */
+.auth-or > span { line-height: 1; text-box: trim-both cap alphabetic; }
+
+/* ── empty states ─────────────────────────────────────────────────────────── */
+/* No frame: dashed lines appear nowhere else, and plates are flat. The skyline
+   stands on its own ground line. */
+.empty:has(.empty-fig) { border: 0; padding: 0; margin-top: var(--s8); }
+/* Archive, empty: the five free briefs, a short list on the column's centre. */
+.empty-five { list-style: none; width: min(440px, 100%); margin: 0 0 var(--s5); border-top: 1px solid var(--rule); text-align: left; }
+.empty-five a { display: flex; align-items: baseline; gap: var(--s3); padding: 10px 0; border-bottom: 1px solid var(--hair); font-size: var(--fs-base); color: var(--ink); }
+.empty-five b { flex: none; width: 6ch; font-weight: 600; }
+.empty-five span { flex: 1; min-width: 0; color: var(--ink-2); }
+.empty-five span + span { flex: none; font-family: var(--mono); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.empty-five svg { flex: none; align-self: center; color: var(--ink-3); }
+@media (hover: hover) { .empty-five a:hover :is(span, svg) { color: var(--ink); } }
+@media (any-pointer: coarse) { .empty-five a { min-height: 44px; align-items: center; } }

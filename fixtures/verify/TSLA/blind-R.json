@@ -1,0 +1,88 @@
+{
+  "summary": "Profit fell on flat sales. Revenue was $28.05B against $28.10B a year earlier, and operating income fell to $718.0M from $1.62B, a 55.8% drop. Operating expenses rose $1.35B while gross profit rose $440M. Adjusted EPS of $0.48 beat the $0.455 estimate, which is an adjusted figure, but GAAP EPS of $0.22 came in below it and below last year's $0.39. Net income of $787M landed above operating income because interest income of $445M outweighed $90M of interest expense and $117M of other expense.",
+  "financialsNote": "Gross margin rose to 19.6% from 18.0% a year earlier, yet operating margin fell 3.2 percentage points to 2.6% as research and development reached $2.76B against $1.63B. That fall lowers the margin grade. Inventory grew 14.8% to $14.09B on flat revenue, and quarterly free cash flow was $1.53B.",
+  "segmentHighlights": [
+    { "name": "Total automotive revenues", "value": "$20.56B", "change": "-3% YoY", "positive": false, "note": "Automotive sales fell $265M on fewer Model S and Model X deliveries after their mid-2026 product sunset, and regulatory credit revenue fell $304M." },
+    { "name": "Services and other revenue", "value": "$4.61B", "change": "+33% YoY", "positive": true, "note": "Used vehicle sales volume and price, non-warranty maintenance and collision revenue, and paid Supercharging sessions drove the gain." },
+    { "name": "Energy generation and storage revenue", "value": "$2.88B", "change": "-16% YoY", "positive": false, "note": "Tariff refunds to certain Megapack customers and a lower price per Megapack unit outweighed higher Megapack deployments." }
+  ],
+  "keyRisks": [
+    { "severity": "Medium", "text": "Capital spending reached $13.01B in the nine months to date against $6.13B a year earlier, and the filing says liquidity plans may include additional funding. Funding needs are rising. On September 29, 2026 Tesla signed a $20.0 billion senior unsecured three-year loan facility it can draw on later, and a draw would add to $9.52B of debt and finance leases." },
+    { "severity": "Medium", "text": "Tariff refunds to certain Megapack customers contributed to a 16% fall in energy revenue, and tariff refunds also lowered cost of revenues in automotive and in energy. The filing says the tariff regime hits energy harder than automotive. If the refunds stop, part of the gross margin gain goes with them." },
+    { "severity": "Medium", "text": "Tesla marks its SpaceX equity investment to market value: it booked a $1,005M unrealized gain in the second quarter and a $142M unrealized loss in the third. GAAP earnings will keep swinging with it. That moves net income without any change in the car or energy business." },
+    { "severity": "Medium", "text": "New language in the filing says scaling autonomy operations presents significant challenges from evolving regulations, the resources for Super Intelligence inference and training, and infrastructure support. Timelines are at risk. The filing also says shifting trade and fiscal policy may force changes to project timelines and capital spending expectations." }
+  ],
+  "managementSignals": [
+    "Management signed a $20.0 billion three-year delayed draw loan facility on September 29, 2026 and ended a $5.0 billion revolving credit agreement that was set to mature on January 20, 2028.",
+    "Management says battery availability limited auto volumes in the quarter.",
+    "It cited the largest backlog for passenger vehicles in four years.",
+    "Cybercab rides began in Austin on September 3."
+  ],
+  "newsSentiment": {
+    "overall": "Mixed",
+    "headlines": []
+  },
+  "scorecard": {
+    "total": 62,
+    "breakdown": [
+      { "label": "Revenue Quality", "score": 58 },
+      { "label": "Margin Trajectory", "score": 54 },
+      { "label": "Balance Sheet", "score": 78 },
+      { "label": "Management Credibility", "score": 62 },
+      { "label": "Forward Visibility", "score": 60 }
+    ]
+  },
+  "forwardOutlook": {
+    "momentum": "Slowing",
+    "momNote": "Slowing on profit while sales stay flat. Total deliveries of 500,000 or more next quarter, up from 486,532 this quarter, would reverse it.",
+    "guideRev": "Not provided",
+    "guideMargin": "Not provided",
+    "guideCapex": "Not provided",
+    "catalysts": [
+      "Megafactory Texas ramping toward its planned 50 GWh of capacity",
+      "Tesla Semi production in Nevada and Optimus production in Fremont, both now started",
+      "FSD (Supervised) approved in nine European countries, with regulators elsewhere still to act"
+    ],
+    "callQuestions": [
+      "How much of the $20.0 billion term loan will Tesla draw by year-end 2027?",
+      "Planned 2027 capital expenditure, against $13.01 billion spent in the first nine months of 2026?",
+      "What share of third-quarter services and other revenue of $4.61 billion came from used vehicle sales?"
+    ],
+    "consensusView": "The full-year estimates are $107.79B of revenue and $1.74 of EPS on an adjusted basis, so the revenue estimate needs $29.12B in the fourth quarter against $28.05B this quarter. I expect a shortfall. Fourth-quarter revenue of $29.12B or more would prove me wrong."
+  },
+  "undergroundMetrics": [
+    { "metric": "Active FSD Subscriptions", "value": "1.74 million", "reason": "Management calls FSD (Supervised) a key growth driver, and subscription revenue feeds the services line.", "trend": "Up from 1.04 million a year earlier and 1.48 million in the second quarter." },
+    { "metric": "Storage deployed", "value": "13.7 GWh", "reason": "Deployments set the volume behind Megapack revenue, and higher Megapack deployments partly offset the tariff refunds.", "trend": "Up from 12.5 GWh a year earlier and 13.5 GWh in the second quarter." }
+  ],
+  "theSetup": {
+    "scenarios": [
+      {
+        "direction": "up",
+        "title": "If it goes right",
+        "odds": "25%",
+        "body": "Megafactory Texas began production with planned capacity of 50 GWh, and the release calls the energy storage order rate and backlog the highest ever. If tariff refunds to Megapack customers stop, the 16% revenue decline ends. Both have to hold.",
+        "watch": "Energy generation and storage revenue rising quarter over quarter."
+      },
+      {
+        "direction": "flat",
+        "title": "If it stalls",
+        "odds": "45%, the likeliest path",
+        "body": "Battery availability stays the limit on auto volumes, as the release states. Deliveries repeat this quarter's 486,532 while inventory of $14.09B keeps building. Supply caps volume.",
+        "watch": "Inventory rising quarter over quarter."
+      },
+      {
+        "direction": "down",
+        "title": "If it turns",
+        "odds": "30%",
+        "body": "Costs decide this path. Research and development rose to $2.76B from $1.63B in a year, and the filing says heavy investment will hurt profitability in this phase. If research and development passes $3.16B while gross profit stays at $5.49B and other expenses hold, operating income would fall to $318M.",
+        "watch": "Research and development expense rising quarter over quarter."
+      }
+    ],
+    "gradeMover": "The grade rises if operating margin reaches 4.5% and inventory falls below $13.5B. An operating margin under 1.5% lowers it."
+  },
+  "deepDiveRecs": [
+    { "form": "10-Q", "section": "Results of Operations, cost of revenues and gross margin table", "reason": "Shows total gross margin of 19.6% against 18.0% and that tariff refunds lowered the cost of automotive sales and of energy generation and storage." },
+    { "form": "8-K", "section": "Item 1.01 credit agreements dated September 29, 2026", "reason": "Lists the lenders and terms of the $20.0 billion three-year term loan facility and the $5.0 billion revolver that ended." },
+    { "form": "8-K", "section": "EX-99.1 earnings release, statement of operations and statement of cash flows", "reason": "Shows interest income of $445M and a $142M SpaceX unrealized loss in the third quarter after a $1,005M gain in the second." }
+  ]
+}

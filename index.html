@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Icons and the share image come from scripts/brand/build.sh; edit the
+         sources there, not the PNGs. The .ico is for Safari and for crawlers
+         that ask for /favicon.ico without reading this head. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- display "browser", not "standalone": an installed iOS web app keeps
+         its own storage, so a magic link opened from Mail would sign the
+         reader in to Safari and leave the home-screen copy signed out. -->
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- The app now ships its own light AND dark palettes, so it no longer
+         forces light. darkreader-lock stays: the extension would otherwise
+         recolour both of our themes on top of themselves. -->
+    <meta name="color-scheme" content="light dark" />
+    <meta name="darkreader-lock" />
+    <!-- Light/dark browser chrome. Two entries, not one: a single value paints
+         the wrong colour behind whichever theme it wasn't picked for. -->
+    <meta name="theme-color" content="#F3EDE0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="A research-desk brief on any US-listed company's quarter, built from that quarter's own SEC filing — in about a minute. Three free a quarter; Pro is $40 a quarter." />
+    <!-- Kept identical to TITLES.home in src/App.jsx. They used to differ, so
+         the tab title changed the moment React mounted and a crawler filed a
+         different headline than a reader saw. -->
+    <title>Underline — Read the quarter, not the headline</title>
+    <!-- No canonical here. The Worker writes one per path (worker/seo.js);
+         a fixed "/" in this file told every crawler that every brief was the
+         home page, and Google asks that JavaScript not contradict a canonical
+         the raw HTML already set. App.jsx sets it on hosts with no Worker. -->
+    <meta property="og:site_name" content="Underline" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Underline — Read the quarter, not the headline" />
+    <meta property="og:description" content="A research-desk brief on any US-listed company's quarter, built from the actual SEC filing — in about a minute." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://underline.takramer.workers.dev/" />
+    <meta property="og:image" content="https://underline.takramer.workers.dev/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Underline. Read the quarter, not the headline. Earnings briefs built from the SEC filing." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Underline — Read the quarter, not the headline" />
+    <meta name="twitter:description" content="A research-desk brief on any US-listed company's quarter, built from the actual SEC filing — in about a minute." />
+    <meta name="twitter:image" content="https://underline.takramer.workers.dev/og.png" />
+    <meta name="twitter:image:alt" content="Underline. Read the quarter, not the headline. Earnings briefs built from the SEC filing." />
+    <!-- Structured data for the home page. The Worker replaces this block per
+         path (worker/seo.js builds it from lib/pages.js and lib/plans.js);
+         what is here is the fallback on a host with no Worker. No FAQPage:
+         Google dropped FAQ rich results in May 2026, and this block used to
+         list a question the plans page did not show. The CSP allows it:
+         application/ld+json is data, not script-src. -->
+    <script type="application/ld+json" id="ld">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://underline.takramer.workers.dev/#org",
+            "name": "Underline",
+            "url": "https://underline.takramer.workers.dev/",
+            "logo": "https://underline.takramer.workers.dev/icon-512.png",
+            "email": "contact@underline.report"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://underline.takramer.workers.dev/#site",
+            "url": "https://underline.takramer.workers.dev/",
+            "name": "Underline",
+            "publisher": { "@id": "https://underline.takramer.workers.dev/#org" }
+          }
+        ]
+      }
+    </script>
+
+    <!-- Resolved before first paint so dark mode never flashes white.
+         A file, not an inline block: the CSP is script-src 'self'. -->
+    <script src="/theme.js"></script>
+    <style>
+      /* Styles the crawlable shell below. Lives here rather than in the CSS
+         bundle so it applies on the paint before the bundle lands — and still
+         applies if the bundle never lands at all. */
+      /* The canvas, painted from the attribute theme.js just set, so the very
+         first frame is already the right colour — before the CSS bundle, and
+         in dev, where Vite injects the bundle from JavaScript. Mirrors
+         --canvas in src/styles/tokens.css. */
+      html { background: #F3EDE0; color-scheme: light; }
+      html[data-theme="dark"] { background: #0E0E0E; color-scheme: dark; }
+      .ul-static {
+        max-width: 640px; margin: 0 auto; padding: 72px 24px;
+        font: 400 15px/1.65 "Epilogue Variable", Epilogue, system-ui, sans-serif;
+        color: #45413A;
+      }
+      [data-theme="dark"] .ul-static { color: #B9B2A3; }
+      .ul-static h1 {
+        font: 800 38px/1.05 "Epilogue Variable", Epilogue, system-ui, sans-serif;
+        color: #0E0E0E; margin: 0 0 16px;
+      }
+      .ul-static h2 { font-size: 17px; margin: 36px 0 10px; color: #0E0E0E; }
+      .ul-static h3 { font-size: 14px; margin: 20px 0 6px; color: #0E0E0E; }
+      [data-theme="dark"] .ul-static :is(h1, h2, h3) { color: #F3EDE0; }
+      .ul-static p { margin: 0 0 12px; }
+      .ul-static strong { color: #0E0E0E; }
+      [data-theme="dark"] .ul-static strong { color: #F3EDE0; }
+      .ul-static small { font-size: 12.5px; color: #5E5A52; }
+      .ul-static ul { margin: 0 0 12px; padding-left: 20px; }
+      .ul-static li { margin: 0 0 6px; }
+      .ul-static a { color: inherit; text-underline-offset: 2px; }
+      .ul-static table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+      .ul-static th, .ul-static td { text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid rgba(14, 14, 14, 0.12); }
+      [data-theme="dark"] .ul-static :is(th, td) { border-bottom-color: rgba(243, 237, 224, 0.12); }
+      [data-theme="dark"] .ul-static small { color: #9A9385; }
+    </style>
+  </head>
+  <body>
+    <!-- ── Crawlable shell ──────────────────────────────────────────────────
+         React replaces everything inside #root on mount, so this is what a
+         request sees before any JavaScript runs: a crawler, a link unfurler,
+         a reader-mode pass, a browser with a failed bundle. Without it "view
+         source" is an empty div — both the loudest vibe-coded tell and a real
+         indexing problem, since / is the only URL this site has.
+
+         It mirrors HomeView.jsx and PlansView.jsx and has to be edited
+         alongside them. Keep it to the claims that matter. -->
+    <div id="root">
+      <main class="ul-static">
+        <h1>Read the quarter, not the headline.</h1>
+        <p>
+          <strong
+            >We pull the company's own filing first, then write the brief. Any US-listed company,
+            in about a minute.</strong
+          >
+        </p>
+        <p>
+          Underline builds one brief per company per quarter, grounded in that quarter's SEC
+          filing. Where a figure isn't in the filing it says so rather than inventing one.
+        </p>
+
+        <h2>What a brief contains</h2>
+        <p>
+          Signal, financials, segments, risks, management, news and a scorecard — on every plan.
+          The Setup (three scenarios for next quarter and what would confirm each) and six quarters
+          of Hindsight are Pro. Reach back to 2009, limited by how far XBRL data goes in EDGAR
+          rather than by your plan.
+        </p>
+
+        <h2>Plans</h2>
+        <h3>Free — $0</h3>
+        <p>
+          Three briefs a quarter, the Top Five briefed for you, a watchlist of ten, this week's
+          earnings calendar, your last twenty briefs kept.
+        </p>
+        <h3>Pro — $40 a quarter, or $140 a year</h3>
+        <p>
+          50 briefs a quarter, The Setup, six quarters of Hindsight, PDF export, an unlimited
+          watchlist, a brief waiting the morning after anything you follow reports, and nine weeks
+          of calendar. Earnings arrive quarterly, so the plan does too — nothing renews monthly.
+          Cancel any time through Stripe's own portal.
+        </p>
+
+        <h2>IPO filings</h2>
+        <p>
+          A company going public files an S-1. Underline reads the filing's own tables and
+          footnotes and sets them side by side: how much of a headline loss is an accounting mark,
+          what the offer values the company at, and what changed between amendments. Every figure
+          is the filer's; none is written by a model.
+        </p>
+
+        <h2>Coverage</h2>
+        <p>
+          Any company that files with the SEC, including foreign companies that list here. A
+          company traded only in London or Tokyo doesn't file, so we can't cover it. A brief that
+          fails to build is never counted against your allowance.
+        </p>
+
+        <p>
+          <small
+            >A brief describes what a company reported and grades the quarter. It is not
+            investment advice, and the grade is a read on the quarter rather than a price
+            target.</small
+          >
+        </p>
+        <p>
+          <small
+            ><a href="/calendar">Earnings calendar</a> · <a href="/ipo">IPO filings</a> ·
+            <a href="/method">How a brief is built</a> · <a href="/plans">Plans</a> ·
+            <a href="/legal">Disclosures, terms, privacy</a></small
+          >
+        </p>
+      </main>
+    </div>
+    <noscript>
+      <p style="text-align: center; padding: 16px">
+        Underline needs JavaScript to generate a brief. The summary above is the whole pitch; turn
+        JavaScript on to use it.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,155 @@
+{
+  "summary": "Tesla spent its factory gains on research. Revenue was $28.05B, down 0.2% from a year earlier, and gross margin rose to 19.6% from 18.0%, but operating expenses grew $1,346M to $4,776M. Operating margin fell 3.2 percentage points to 2.6%, and that fall is why Margin Trajectory scores 54. Adjusted EPS of $0.48 beat the $0.455 estimate, which is an adjusted figure, while GAAP EPS of $0.22 sat below it. Interest income of $445M equalled more than half of the $787M net income; operations alone earned $718M before interest and tax.",
+  "financialsNote": "Gross profit rose $440M from a year earlier to $5,494M, and research and development expense grew $1,131M, which took the whole gain. Third-quarter operating cash flow of $6,263M leaned on unpaid bills: accounts payable and accrued liabilities added $3,991M, and that cash leaves when suppliers are paid. Free cash flow was $1,531M.",
+  "segmentHighlights": [
+    {
+      "name": "Total automotive revenues",
+      "value": "$20.56B",
+      "change": "-3% YoY",
+      "positive": false,
+      "note": "Deliveries fell 2% to 486,532 and regulatory credit revenue dropped to $113M from $417M."
+    },
+    {
+      "name": "Services and other revenue",
+      "value": "$4.6B",
+      "change": "+33% YoY",
+      "positive": true,
+      "note": "Used vehicle sales and paid Supercharging sessions drove the increase, and cost grew 25% against revenue growth of 33%."
+    },
+    {
+      "name": "Energy generation and storage revenue",
+      "value": "$2.88B",
+      "change": "-16% YoY",
+      "positive": false,
+      "note": "Tariff refunds to certain Megapack customers and a lower price per Megapack cut revenue even as storage deployed rose to 13.7 GWh from 12.5 GWh."
+    }
+  ],
+  "keyRisks": [
+    {
+      "severity": "High",
+      "text": "Tesla signed a $20.0B three-year delayed draw term loan on September 29, against $9.52B of debt on the balance sheet at quarter end. A full draw would more than triple debt. Capital spending of $13.01B in the nine months to date was more than double the $6.13B of a year earlier, and the 10-Q says liquidity plans may include additional funding."
+    },
+    {
+      "severity": "High",
+      "text": "The 10-Q says recent government actions have restricted certain regulatory credit programs tied to Tesla's products. Credit revenue was $113M this quarter, against $417M a year earlier and $146M last quarter. The cost table carries no line against credits, so each lost dollar comes out of gross profit. Further restriction would remove the remaining $113M."
+    },
+    {
+      "severity": "Medium",
+      "text": "Tariff refunds lowered the cost of vehicles and energy products this quarter. Tesla does not report the amount. The 19.6% gross margin therefore includes a benefit that may not repeat, and the 10-Q says the current tariff regime weighs more on energy storage than on vehicles."
+    },
+    {
+      "severity": "Medium",
+      "text": "Battery availability limited vehicle volume in the quarter, by management's own account. Tesla delivered 486,532 vehicles and built 464,391. A cell shortfall next quarter would leave the backlog management reported unfilled, and vehicle inventory already stands at 11 days of supply."
+    },
+    {
+      "severity": "Medium",
+      "text": "Scaling the Robotaxi service depends on evolving regulation and on computing resources for training, a challenge the 10-Q added this quarter. The same filing now says changes in trade policy or strategic timing may alter project timelines and capital spending plans. No approval dates are given."
+    }
+  ],
+  "managementSignals": [
+    "The 10-Q states that heavy research and development spending \"will negatively impact our profitability during this phase.\" That expense was $2,761M, against $1,630M a year earlier.",
+    "Tesla signed a $20.0B three-year delayed draw term loan on September 29 and ended a $5.0B revolving credit agreement. The 10-Q says keeping sufficient liquidity \"may include additional funding.\"",
+    "Management named battery availability as the limit on vehicle volume. It also reported the largest passenger vehicle backlog in four years without giving a count.",
+    "The outlook carries no numeric target for deliveries or margins. It says volume will depend partly on how many vehicles Tesla allocates to its own fleet instead of customers."
+  ],
+  "newsSentiment": {
+    "overall": "Cautious",
+    "headlines": []
+  },
+  "scorecard": {
+    "total": 60,
+    "breakdown": [
+      { "label": "Revenue Quality", "score": 58 },
+      { "label": "Margin Trajectory", "score": 54 },
+      { "label": "Balance Sheet", "score": 76 },
+      { "label": "Management Credibility", "score": 66 },
+      { "label": "Forward Visibility", "score": 56 }
+    ]
+  },
+  "forwardOutlook": {
+    "momentum": "Slowing",
+    "momNote": "Slowing, because costs outrun flat sales. Operating income back at or above $1.2B next quarter, against $718M now, would reverse that reading.",
+    "guideRev": "Not provided",
+    "guideMargin": "Not provided",
+    "guideCapex": "Not provided",
+    "catalysts": [
+      "Fourth-quarter deliveries, which will show whether added battery supply let Tesla fill the largest passenger vehicle backlog in four years.",
+      "Megafactory Texas ramping toward its planned 50 GWh of capacity, against the highest-ever energy storage order rate.",
+      "Regulatory approval of FSD (Supervised) in further markets, which management links to vehicle demand where it is available."
+    ],
+    "callQuestions": [
+      "How many dollars of tariff refunds reduced third-quarter cost of revenues, split between automotive and energy?",
+      "How many vehicles are in the passenger vehicle backlog you called the largest in four years?",
+      "How much of the $20.0B term loan will be drawn by the end of 2026?"
+    ],
+    "consensusView": "Analysts' average estimate puts 2026 revenue at $107.79B, which leaves $29.12B for the fourth quarter after $78.67B in nine months. I expect that estimate to fall, because no quarter in the past five reached that level and battery supply capped vehicle volume. Fourth-quarter revenue of $29.12B decides it."
+  },
+  "undergroundMetrics": [
+    {
+      "metric": "Active FSD Subscriptions",
+      "value": "1.74 million",
+      "reason": "Subscriptions bring in revenue every month, and the 10-Q credits higher FSD (Supervised) subscription revenue with offsetting part of the fall in automotive sales.",
+      "trend": "Up from 1.48 million last quarter and 1.04 million a year earlier"
+    },
+    {
+      "metric": "Storage deployed",
+      "value": "13.7 GWh",
+      "reason": "Volume rose while energy revenue fell 16%, so price per unit and customer tariff refunds carried the decline.",
+      "trend": "Up from 12.5 GWh a year earlier"
+    },
+    {
+      "metric": "Global vehicle inventory (days of supply)",
+      "value": "11 days",
+      "reason": "Fewer days of unsold vehicles means deliveries ran ahead of production, which matches management's statement that batteries limited volume.",
+      "trend": "Down from 15 days last quarter"
+    }
+  ],
+  "theSetup": {
+    "scenarios": [
+      {
+        "direction": "up",
+        "title": "If it goes right",
+        "odds": "30%",
+        "body": "Battery supply is the mechanism. Management says it has secured more future supply, and the passenger vehicle backlog is the largest in four years, so added cells would turn orders into deliveries. Megafactory Texas, with 50 GWh of planned capacity, would add energy storage volume on top.",
+        "watch": "Automotive sales revenue, rising from the third quarter"
+      },
+      {
+        "direction": "flat",
+        "title": "If it stalls",
+        "odds": "45%",
+        "body": "Research spending keeps absorbing what the factories earn. Research and development expense has risen every quarter since the third quarter of 2025, from $1,630M to $2,761M, and the 10-Q says this phase will hold down profitability. Gross profit gains would then produce no increase in operating income.",
+        "watch": "Research and development expense, rising from the third quarter"
+      },
+      {
+        "direction": "down",
+        "title": "If it turns",
+        "odds": "25%",
+        "body": "Accounts payable and accrued liabilities added $3,991M to third-quarter operating cash flow, and capital spending was $4,732M. If suppliers are paid down while spending holds, free cash flow will go negative, as it did last quarter at negative $1,092M. Tesla would then draw on the term loan.",
+        "watch": "Free cash flow, falling from the third quarter"
+      }
+    ],
+    "gradeMover": "The grade rises with quarterly revenue at or above $29.0B and research and development expense at or below $2.6B. It falls with free cash flow below $0."
+  },
+  "deepDiveRecs": [
+    {
+      "form": "10-Q",
+      "section": "MD&A, Cost of Revenues and Gross Margin table and the paragraphs beneath it",
+      "reason": "Tariff refunds lowered both automotive and energy cost this quarter, and the text shows which margin gains rest on them."
+    },
+    {
+      "form": "10-Q",
+      "section": "MD&A, Research and Development Expense table",
+      "reason": "The explanation for research and development expense rising from $1,630M to $2,761M in a year."
+    },
+    {
+      "form": "8-K",
+      "section": "Filed 2026-09-29, Item 1.01, Delayed Draw Term Loan Credit Agreement",
+      "reason": "The draw period and terms of the $20.0B facility that replaced the $5.0B revolving credit agreement."
+    },
+    {
+      "form": "10-Q",
+      "section": "Consolidated Statements of Cash Flows, changes in operating assets and liabilities",
+      "reason": "How much of the $14.90B nine-month operating cash flow came from accounts payable and deferred revenue instead of profit."
+    }
+  ]
+}

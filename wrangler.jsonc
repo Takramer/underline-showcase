@@ -1,0 +1,51 @@
+// Cloudflare Workers configuration. `npm run cf:dev` runs this locally and
+// `npm run cf:deploy` ships it. Secrets (API keys) are NOT here and must never
+// be: they are set once with `wrangler secret put NAME` — see docs/CLOUDFLARE.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "underline",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  // The endpoints use Node built-ins (Buffer, node:crypto) and read their
+  // settings from process.env; this flag provides both inside a Worker.
+  "compatibility_flags": ["nodejs_compat"],
+
+  // The built site. Every request goes through the Worker first so one place
+  // applies the security headers and decides what is an app page.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+
+  // 11:00 UTC on weekdays: the watchlist briefs and the Top Five warm-up.
+  // Day names, not numbers — Cloudflare counts Sunday as 1, Vercel as 0.
+  // OFF until Vercel's cron is removed at cutover — with both on, the nightly
+  // job runs twice. To switch it on, replace the empty list with
+  // ["0 11 * * MON-FRI"] and delete the `crons` block from vercel.json.
+  "triggers": { "crons": [] },
+
+  // On the Workers Free plan a request gets 10ms of CPU (waiting on EDGAR,
+  // Supabase or Claude does not count; computing does). No `limits` block:
+  // it is a paid-plan setting. If the heavy endpoints are killed for CPU, the
+  // fix is the $5 plan plus `"limits": { "cpu_ms": 60000 }` here.
+
+  // The split (see docs/CLOUDFLARE.md): brief generation, S-1 readings and the
+  // nightly job are handed to the Vercel deployment at this address, because
+  // the free plan here cannot run them reliably. Needs the PROXY_SECRET secret
+  // on both hosts. Delete this block after moving to the paid plan.
+  "vars": { "HEAVY_ORIGIN": "https://underline-report.vercel.app" },
+
+  // Cloudflare's Git integration builds a preview for every branch with
+  // `wrangler preview`, which refuses to run unless each var is given a value
+  // for previews too. A preview hands its heavy endpoints to the same Vercel
+  // site; those are reads of public filings, and without PROXY_SECRET (a
+  // preview has no secrets) the Worker declines to forward them anyway.
+  "previews": { "vars": { "HEAVY_ORIGIN": "https://underline-report.vercel.app" } },
+
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  }
+}

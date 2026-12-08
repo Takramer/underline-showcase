@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fallback only. On the public address the Worker answers /sitemap.xml
+     itself (worker/seo.js), with every brief and S-1 reading in the cache and
+     the time each was written. This copy is what a host with no Worker
+     serves. No priority or changefreq: Google ignores both. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://underline.takramer.workers.dev/</loc></url>
+  <url><loc>https://underline.takramer.workers.dev/calendar</loc></url>
+  <url><loc>https://underline.takramer.workers.dev/ipo</loc></url>
+  <url><loc>https://underline.takramer.workers.dev/method</loc></url>
+  <url><loc>https://underline.takramer.workers.dev/plans</loc></url>
+  <url><loc>https://underline.takramer.workers.dev/legal</loc></url>
+</urlset>

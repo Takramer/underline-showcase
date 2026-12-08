@@ -1,0 +1,29 @@
+# Underline: the front page is meant to be read, by people and by machines.
+# AI crawlers are named explicitly rather than left to the wildcard: a
+# default-deny robots.txt is the single most common reason a small site is
+# invisible to assistants, and we would rather be quoted than hidden.
+#
+# A crawler obeys only the most specific group that names it, so a named
+# group does not inherit the wildcard's Disallow. Each one repeats it.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
+Sitemap: https://underline.takramer.workers.dev/sitemap.xml

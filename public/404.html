@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- Vercel serves this file with a real 404 for any path the rewrite list in
+     vercel.json does not name — which is why that list must never become a
+     catch-all. Without it the visitor gets Vercel's own grey
+     "404: NOT_FOUND / Code: NOT_FOUND / ID: …" screen, which announces the
+     host rather than the product. Standalone: no bundle, no React.
+     Tokens are hard-coded rather than imported — this page must render even
+     if the CSS asset is the thing that failed. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page not found — Underline</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="darkreader-lock" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      :root {
+        --bg: #F3EDE0; --line: #0E0E0E;
+        --ink: #0E0E0E; --ink-2: #45413A;
+        --ink-3: #5E5A52; --mark: #1B35F5;
+      }
+      [data-theme="dark"] {
+        --bg: #0E0E0E; --line: #F3EDE0;
+        --ink: #F3EDE0; --ink-2: #C9C2B3;
+        --ink-3: #A8A294; --mark: #8C9BFF;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        min-height: 100vh; display: grid; place-items: center; padding: 24px;
+        background: var(--bg); color: var(--ink);
+        font: 400 15px/1.65 system-ui, -apple-system, sans-serif;
+      }
+      main { max-width: 440px; }
+      .rule {
+        font: 500 10.5px/1 ui-monospace, Menlo, monospace;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3);
+        padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 26px;
+        display: flex; justify-content: space-between;
+      }
+      h1 {
+        font: 800 38px/1.02 system-ui, -apple-system, sans-serif;
+        margin-bottom: 14px; letter-spacing: -.04em;
+      }
+      p { color: var(--ink-2); margin-bottom: 26px; }
+      a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--mark); padding-bottom: 1px; }
+      a:hover { color: var(--mark); }
+    </style>
+    <!-- Same pre-paint theme resolver the app uses, so a dark-mode reader who
+         mistypes a URL does not get flashed white. -->
+    <script src="/theme.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="rule"><span>Underline</span><span>404</span></div>
+      <h1>There's nothing filed at this address.</h1>
+      <p>
+        The link may be old, or the address may have a typo in it. Everything Underline publishes
+        lives on the front page.
+      </p>
+      <a href="/">Back to Underline</a>
+    </main>
+  </body>
+</html>

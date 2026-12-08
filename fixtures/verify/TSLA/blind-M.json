@@ -1,0 +1,71 @@
+{
+  "summary": "Profit fell sharply this quarter, and the operating business kept less of each sales dollar. Revenue was $28.05B, down 0.2% from $28.10B a year earlier, and operating margin fell 3.2 percentage points to 2.6%. Adjusted EPS of $0.48 beat the $0.455 estimate, but GAAP EPS of $0.22 sat below it. The estimate is adjusted, not GAAP. Net income of $787M sat above operating income of $718M, because $355M of net interest income sits below operating income and supplied 45% of net income.",
+  "financialsNote": "Gross margin rose 1.6 percentage points to 19.6%, but operating margin fell 3.2 percentage points as research spending rose to $2.76B from $1.63B. Inventory grew 15 percentage points faster than revenue, reaching $14.09B against $12.28B a year earlier, so more cash sits in unsold stock. Over nine months, operating cash flow of $14.90B less capex of $13.01B left free cash flow of $1.88B, and the quarter alone produced $1.53B of free cash flow.",
+  "segmentHighlights": [
+    { "name": "Total automotive revenues", "value": "$20.56B", "change": "-3% YoY", "positive": false, "note": "Automotive sales fell 1% as Model S and Model X deliveries ended after the mid-2026 sunset." },
+    { "name": "Energy generation and storage revenue", "value": "$2.88B", "change": "-16% YoY", "positive": false, "note": "Tariff refunds for some Megapack customers and a lower average selling price per unit drove the drop." },
+    { "name": "Services and other revenue", "value": "$4.61B", "change": "+33% YoY", "positive": true, "note": "Used vehicle sales, non-warranty maintenance, collision work and paid Supercharging sessions drove the rise." }
+  ],
+  "keyRisks": [
+    { "severity": "High", "text": "Battery supply limits vehicle output. Management said battery availability was the limiting factor in raising auto volume this quarter, and it is still securing future supply." },
+    { "severity": "Medium", "text": "Tariffs hit the energy business harder than cars. Energy revenue fell 16% year over year, primarily on tariff refunds to some Megapack customers, and the MD&A names tariffs as the cause of a larger impact there." },
+    { "severity": "Medium", "text": "Debt terms changed on September 29, 2026. Tesla signed a $20.0B three-year delayed draw term loan and ended its $5.0B revolving credit agreement, which was due January 20, 2028." },
+    { "severity": "Medium", "text": "Capital spending plans may slip. The MD&A says changes in trade and fiscal policy may force adjustments to project timelines and to capital expenditure expectations." },
+    { "severity": "Low", "text": "Gains and losses on the SpaceX stake swing net income. The stake produced a $1,005M gain in the second quarter and a $142M loss this quarter." }
+  ],
+  "managementSignals": [
+    "Management said battery availability was the limiting factor in raising vehicle volume in the quarter.",
+    "Management said it is securing future battery supply and rolled out the updated Tesla Semi on the high-volume line in Nevada.",
+    "Management said it will keep a strong balance sheet and sufficient liquidity, which may include additional funding.",
+    "Management said energy storage had its highest-ever order rate and backlog, and it expects rising data center demand to keep driving orders."
+  ],
+  "newsSentiment": {
+    "overall": "Cautious",
+    "headlines": []
+  },
+  "scorecard": {
+    "total": 62,
+    "breakdown": [
+      { "label": "Revenue Quality", "score": 58 },
+      { "label": "Margin Trajectory", "score": 52 },
+      { "label": "Balance Sheet", "score": 74 },
+      { "label": "Management Credibility", "score": 64 },
+      { "label": "Forward Visibility", "score": 60 }
+    ]
+  },
+  "forwardOutlook": {
+    "momentum": "Slowing",
+    "momNote": "Momentum is slowing as revenue held flat and operating margin fell to 2.6% from 5.8%. Operating margin at or above 4.0% in the fourth quarter would reverse it.",
+    "guideRev": "Not provided",
+    "guideMargin": "Not provided",
+    "guideCapex": "Not provided",
+    "catalysts": [
+      "Megafactory Texas began production, with planned capacity of 50 GWh.",
+      "Cumulative unsupervised Robotaxi miles grew eightfold from last quarter, after Cybercab rides began in Austin on September 3.",
+      "A $20.0B three-year delayed draw term loan, signed September 29, 2026, is a funding source if drawn."
+    ],
+    "callQuestions": [
+      "How many Robotaxi rides and miles were completed in the quarter, as numbers?",
+      "What share of battery supply went to vehicles and what share to energy storage, in percent?",
+      "How much of the $20.0B term loan will be drawn, and in which quarters?"
+    ],
+    "consensusView": "Analysts' full-year 2026 revenue estimate is $107.79B, and nine months delivered $78.67B. We lean to a miss, since battery supply limits vehicle volume and third-quarter revenue was $28.05B. Fourth-quarter revenue of $29.12B or more decides it."
+  },
+  "undergroundMetrics": [
+    { "metric": "Active FSD Subscriptions", "value": "1.74 million", "reason": "The MD&A links services revenue growth partly to higher FSD (Supervised) subscription revenue.", "trend": "Up from 1.48 million last quarter" },
+    { "metric": "Storage deployed", "value": "13.7 GWh", "reason": "Deployments set energy storage revenue volume, and the MD&A reports 36.0 GWh through nine months.", "trend": "Up from 13.5 GWh last quarter" }
+  ],
+  "theSetup": {
+    "scenarios": [
+      { "direction": "up", "title": "If it goes right", "odds": "25%", "body": "Megafactory Texas ramps toward its planned 50 GWh and ships more Megapacks. Robotaxi rides scale in Austin while the energy business sells more units, which lifts revenue from the energy line.", "watch": "Energy generation and storage revenue, moving up from last quarter." },
+      { "direction": "flat", "title": "If it stalls", "odds": "45%", "body": "Battery supply keeps vehicle output near last year's level, and the Model S and Model X sunset removes volume, so automotive sales stay flat. Services revenue growth carries the total while the energy line drifts lower.", "watch": "Total automotive revenues, moving down from the year-ago quarter." },
+      { "direction": "down", "title": "If it turns", "odds": "30%", "body": "Research and development keeps rising past the $1.63B of a year ago while revenue stays flat, so operating income keeps shrinking. A $20.0B term loan drawn to fund new plants would add debt faster than the business generates cash.", "watch": "Research and development expense, moving up from the year-ago quarter." }
+    ],
+    "gradeMover": "The grade rises if operating margin reaches 4.0% and free cash flow for the quarter reaches $2.0B. It falls if operating margin drops below 2.0%."
+  },
+  "deepDiveRecs": [
+    { "form": "10-Q", "section": "Debt note: the delayed draw term loan and the terminated revolving credit agreement", "reason": "How much of the $20.0B term loan is drawn at September 30, 2026." },
+    { "form": "10-Q", "section": "Cash flow statement: SpaceX equity investment line", "reason": "The stake moved from a $1,005M gain in the second quarter to a $142M loss in the third." },
+    { "form": "10-Q", "section": "Revenue table: automotive regulatory credits", "reason": "Regulatory credit revenue fell 73% to $113M in the quarter after recent government actions restricted those programs." }
+  ]
+}

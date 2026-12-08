@@ -1,0 +1,391 @@
+/* The brief: the Glance's panel and the Full brief's seven sections.
+   Loaded after plates.css, before motion.css. Everything here reads the Plates
+   tokens: square, cream and ink. One colour language for every drawing:
+   ink is an amount now, the thin tick on a bar is the same amount a year
+   earlier, cobalt is money kept or coming in, red is money spent or going out,
+   the hatch is cost. A change is a coloured figure, never a coloured bar.
+   Sizes drawn by a figure are set inline; the rules here say what each box
+   looks like. Type is on the DESIGN.md scale: 11, 12, 13, 14, 15, 17, 20, 26. */
+
+/* The three small tokens resolve to half-pixels (11.5, 12.5, 13.5); inside the
+   brief they are the scale's 12, 13 and 14, for shared classes too. The brief's
+   wrap is the one that holds the print gate (lib/selfcheck.js pins its markup,
+   so it takes no class of its own). */
+.wrap:has(> .print-gate) { --fs-xs: 12px; --fs-sm: 13px; --fs-base: 14px; --cap: 400 var(--fs-xs)/1.4 var(--ff); }
+.wrap:has(> .print-gate) .doc p { font-size: 17px; }
+.wrap:has(> .print-gate) .rows p { font-size: 15px; }
+.wrap:has(> .print-gate) .lede-p, .wrap:has(> .print-gate) .pull { font-size: 20px; }
+
+/* ── the masthead ─────────────────────────────────────────────────────────── */
+/* The brief's title is the largest type on the page: nothing else in the brief
+   is set above 26px, and the title never drops below 28. */
+.mh { padding-bottom: var(--s8); }
+/* One size a width: a long headline wraps, it does not step down. */
+.mh h1 { margin: var(--s5) 0 var(--s3); font-size: clamp(32px, 4.2vw, 60px); line-height: 1; letter-spacing: -0.05em; text-wrap: balance; }
+.mh .bm-verdict { margin: 0 0 var(--s3); font-family: var(--read); font-size: 17px; color: var(--ink-2); max-width: 44em; }
+/* The line under the title is the page's lede: the reading face at 17, as on the other pages. */
+.mh-line { margin: 0; max-width: 44em; font-family: var(--read); font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+.mh-line > b { margin-right: 6px; font-family: var(--ff); font-size: 26px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--gr, var(--ink)); }
+.mh-links a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+@media (hover: hover) { .mh-links a:hover { color: var(--ink); text-decoration-color: currentColor; } }
+/* The masthead row: chip, actions and switch are one height and share a top. */
+.mh .pl-id { align-items: flex-start; }
+.mh .pl-meta { min-height: 34px; }
+.mh .pl-id .chip { display: inline-flex; align-items: center; height: 34px; padding-block: 0; }
+.mh .pl-depth { align-items: flex-start; }
+.mh .pl-depth .btn { height: 34px; }
+/* The switch's focus ring is on the focused button, inside it (plates.css), so Glance and Full differ and no ring nears the bar's rules. */
+.secbar .seg { align-self: center; }   /* on the bar's centre to the pixel: baseline alignment left it 0.2px low, so 3.8px to the rule */
+/* The way into Full, and who wrote what. The action is an outline: the header holds the page's one filled button. */
+.gl-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); margin-top: var(--s4); }
+.gl-foot p { margin: 0; color: var(--ink-3); }
+.gl-foot .mh-links a { display: inline-block; padding: 6px 0; }   /* a 30px target for a 12px link */
+.mh .pl-acts { margin: var(--s5) 0 0; }
+
+/* ── the panel: a row a measure ───────────────────────────────────────────── */
+/* Name, drawing, figure. The rows read the panel's own width, so the same
+   panel is three columns across the Glance and stacks in a phone or a column. */
+.gp { container-type: inline-size; margin: var(--s5) 0 0; border-top: 1px solid var(--rule); }
+.gp dd { margin: 0; }
+/* A row's name and its figure sit on one text baseline, whatever size each is
+   set in; the drawing between them centres on the row. */
+.gp-r { display: grid; grid-template-columns: 200px minmax(0, 1fr) minmax(0, 264px); column-gap: var(--s6); align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--hair); }
+/* A row on its own scale (EPS, cash on hand) starts under a heavier rule, so its full bar is not read against revenue. */
+.gp-r:not(.own):has(+ .gp-r.own) { border-bottom-color: var(--line-strong); }   /* one rule, heavier: not a second border */
+.gp-r dt { grid-column: 1; grid-row: 1; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+.gp-r dt small { display: block; letter-spacing: 0; color: var(--ink-3); }
+.gp-g { grid-column: 2; grid-row: 1; min-width: 0; align-self: center; }
+.gp-f { grid-column: 3; grid-row: 1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0 var(--s2); text-align: right; }
+.gp-f b { font: 500 17px/1.3 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gp-f em { min-width: 7ch; font: 500 13px/1.3 var(--mono); font-style: normal; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gp-f span { font-size: 13px; line-height: 1.3; color: var(--ink-2); }
+.gp-f .gp-letter { font: 800 26px/1 var(--ff); letter-spacing: -0.04em; color: var(--gr, var(--ink)); }
+.gp-n { grid-column: 2 / -1; grid-row: 2; margin-top: 6px; color: var(--ink-3); text-wrap: pretty; }
+.gp-key { display: flex; flex-wrap: wrap; gap: 2px var(--s4); }
+.gp-key i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+.nb { white-space: nowrap; }
+/* Cash: each amount beside its colour. */
+.gp-f .gp-io { justify-content: flex-end; column-gap: var(--s3); }
+.gp-io b { margin-right: 4px; }
+/* On a phone the grade's squares and their key give way to the headline; the lowest line is named beside the label. */
+.gs-lo { display: none; }
+/* A watch row says what it is before its name: the next filing settles it. */
+.gp-tag { margin-right: var(--s2); font: 500 11px/1.4 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); }   /* inline: the name after it shares the figure's baseline */
+/* Under 860px of panel the bars take the full width under the name and figure:
+   a phone, a tablet, and the reading column in Full. */
+@container (max-width: 860px) {
+  .gp { margin-top: var(--s4); }
+  .gp-r { grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--s3); padding: 6px 0; align-items: baseline; }
+  .gs-b { margin-top: 3px; }
+  .gp-key { column-gap: var(--s3); }
+  .gp-r dt small { display: inline; margin-left: var(--s2); }
+  .gp-f { grid-column: 2; }
+  .gp-g { grid-column: 1 / -1; grid-row: 2; }
+  .gp-g:empty { display: none; }
+  .gp-n { grid-column: 1 / -1; grid-row: 3; margin-top: 0; }
+}
+/* A phone: the grade's squares and their key give way to the headline. */
+@container (max-width: 620px) {
+  .gp-r { padding: 5px 0; }
+  .gs-lo { display: inline; }
+  .gp-grade .gs-m, .gp-grade .gp-n { display: none; }
+}
+
+/* The grade: the quarter's bar on 0 to 100, a tick a scorecard line, the letter bands under it.
+   Band lines sit at the first score of D, C, B and A: 47, 60, 73, 87. */
+.gs, .gs-t, .gs-b, .mb, .wm, .ds-bar, .cb { display: block; }
+.gs-t { position: relative; height: 12px; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.gs-t i, .mb i, .wm i { position: absolute; top: 0; bottom: 0; left: 0; }
+.gs-fill { background: var(--ink); }   /* ink, like every amount; the grade's colour is the letter's alone */
+/* The scorecard's lines: a square each under the bar, the lowest one filled. */
+.gs-m { display: block; position: relative; height: 7px; margin-top: 3px; }
+.gs-m i { position: absolute; top: 0; box-sizing: border-box; width: 7px; height: 7px; margin-left: -3.5px; border: 1.5px solid var(--ink); }
+.gs-m i.lo { background: var(--ink); }
+/* A tick stands 4px clear of its bar above and below, so it reads where it crosses ink too. */
+.mb .mb-ago, .wm .wm-line { left: auto; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); }
+.gs-b { position: relative; height: 16px; margin-top: 3px; }
+.gs-b i { position: absolute; top: 0; height: 100%; border-left: 1px solid var(--line); text-align: center; font: 500 11px/16px var(--mono); font-style: normal; color: var(--ink-3); }
+.gs-b i.on { color: var(--ink); font-weight: 700; }
+/* Money: ink to the amount now, a tick where it stood a year earlier. */
+.mb, .wm { position: relative; height: 12px; }
+/* A 1px track under every bar, so a tick far past a short bar still sits on a line. */
+.mb::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line); }
+.mb-now { background: var(--ink); min-width: 2px; }   /* ponytail: a 2px floor keeps a sliver visible; under 0.2% of the scale it overstates */
+.mb.of { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.mb-kept, .ds-kept, .cb-in { background: var(--pos); }   /* the theme's cobalt: #1B35F5 on the dark ground was 2.6:1 */
+/* Standing: a bar to the percentile on a 0 to 100 line, the median filer marked at the middle. */
+.mb.pc { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.mb.pc::before { left: 50%; right: auto; top: -3px; bottom: -3px; width: 1px; height: auto; background: var(--ink); }
+/* A price target: the box is the analysts' range, the square their median, the bar the close. */
+.mb .rg-band { left: auto; top: -3px; bottom: -3px; box-sizing: border-box; border: 1px solid var(--line); }   /* a quiet frame: in ink it cut the close bar */
+.mb .rg-mid { left: auto; top: 2px; bottom: auto; box-sizing: border-box; width: 8px; height: 8px; margin-left: -4px; border: 1.5px solid var(--ink); background: var(--bg); }
+/* Each dollar, cut where it went. */
+.ds-bar { display: flex; gap: 2px; height: 16px; }
+.ds-bar i { flex: 0 1 0; min-width: 2px; }
+.ds-bar.ago { height: 5px; margin-top: 3px; }
+.ds-cost { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--ink) 60%, transparent) 0 1.5px, color-mix(in srgb, var(--ink) 10%, transparent) 1.5px 4px); }
+.ds-spent, .cb-out { background: var(--hot); }
+.ds-tax { background: color-mix(in srgb, var(--ink) 50%, transparent); }   /* 3:1 or better against the page in both themes */
+/* Cash in over cash out. */
+.cb { display: grid; gap: 2px; }
+.cb i { display: block; height: 7px; min-width: 2px; }
+.gp-key i.cb-in, .gp-key i.cb-out { height: 10px; }
+.gp-say { font-weight: 600; color: var(--ink); }
+.gp-f span.gp-say { color: var(--ink); }
+/* A watch: the bar is today from zero, the line is the threshold, and the strip under
+   the bar runs along the side being watched (under it, so today's bar never hides it). */
+.wm { background: color-mix(in srgb, var(--ink) 10%, transparent); margin-bottom: 5px; }
+.wm .wm-zone { left: auto; top: auto; bottom: -5px; height: 3px; background: color-mix(in srgb, var(--ink) 50%, transparent); }
+.wm-now { background: var(--ink); }
+
+/* ── Full: seven sections ─────────────────────────────────────────────────── */
+/* Numeral and title in the left column with one line on who is speaking; the
+   section beside it. The title and the first line beside it share a baseline.
+   Reading text keeps a 700px measure; panels, tables and disclosures run to
+   the column's edge. */
+.sx { display: grid; grid-template-columns: minmax(248px, 1fr) minmax(0, 700px); column-gap: var(--s9); align-items: first baseline; padding: var(--s6) 0 var(--s9); }
+.sx:focus { outline: none; }   /* a pick lands focus here so the next Tab starts in the section; it is not a control */
+/* The numeral has its own column, so a title that wraps hangs on its text, not under the numeral. */
+.sx-h h2 { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s3); align-items: baseline; font-size: 26px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; text-wrap: balance; }
+.sx-h h2 i { font: 500 12px var(--mono); font-style: normal; letter-spacing: 0; color: var(--ink-3); translate: 0 -0.5em; }
+.sx-by { margin: var(--s2) 0 0; max-width: 20em; color: var(--ink-3); }
+.doc.sx-b { max-width: none; min-width: 0; }
+.sx-b > * { margin-top: 0; margin-bottom: 0; }
+.sx-b > * + * { margin-top: var(--s5); }
+.sx-b > p + p { margin-top: var(--s3); }
+.sx-b > .pull { border: 0; padding: 0; }
+.sx-b > .gp { margin-top: var(--s5); }
+/* No stacked rules: a section's first block has no rule of its own under the section's, and a panel's last row has none over what follows. */
+.sx-b > .gp:first-child { border-top: 0; }
+.sx-b .gp > .gp-r:last-child { border-bottom: 0; }
+.sx-b .sl-r:last-child { border-bottom: 0; padding-bottom: 0; }
+.sx-b p.doc-quiet + :is(.gp, .rows) { margin-top: var(--s3); }
+/* One table, a body a group: a full rule opens each group after the first. */
+.sx-b :is(.st-t, .fund) tbody:not(:last-child) tr:last-child > * { border-bottom-color: var(--rule); }
+.sx-b .kvs .kv { align-items: baseline; }
+.sx-b .rows > div:first-child { padding-top: 0; }
+/* A row's label and its first line of text share a baseline; the 4px nudge it replaces left them 2 to 4px apart. */
+.sx-b .rows > div { align-items: baseline; }
+.sx-b .rows b.lv { padding-top: 0; }
+.sx-b .flow { margin-bottom: 0; }
+/* A link inside a row of prose carries its mark; colour alone did not say "link". */
+.sx-b .rows p a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+@media (hover: hover) { .sx-b .rows p a:hover { text-decoration-color: currentColor; } }
+/* The source line and the fine print: no rule of their own, the icon stays with its word. */
+.sx-b .src-line { border-top: 0; padding-top: 0; max-width: none; }
+.sx-b .lede-p { max-width: none; }
+/* In Full the flow's caption is a sentence over the drawing, not a label: the section titles are the only names. */
+.flow .fl-cap { margin-bottom: var(--s3); font-size: 13px; color: var(--ink-3); }
+.sx-b .src-line a .micon { display: inline-block; vertical-align: -1px; margin-left: 4px; }
+/* The fine print: three paragraphs on one measure and one pitch, a step of the scale between them, no word broken at a hyphen. */
+.sx-b .colophon { border-top: 0; padding-top: 0; color: var(--ink-3); hyphens: manual; }
+.wrap:has(> .print-gate) .sx-b .colophon p { color: inherit; margin: 0; max-width: none; text-wrap: wrap; }
+.wrap:has(> .print-gate) .sx-b .colophon p + p { margin-top: var(--s3); }
+
+/* Depth inside a section is a list of disclosures: a row names what opens, a press opens it. */
+.mores { border-top: 1px solid var(--hair); }
+.mores:empty { display: none; }
+.mores details.more { margin: 0; padding: 0; border-bottom: 1px solid var(--hair); }
+.mores details.more > summary { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: var(--s4); width: 100%; min-height: 44px; padding: 10px 0; border: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+/* The row answers a pointer with an underline, not a fill: its label sits on the column's edge, where a fill would touch it. */
+/* Underline the words only: under the +/− glyph too it read as ±. */
+@media (hover: hover) { .mores details.more > summary:hover { background: transparent; color: var(--ink); } .mores details.more > summary:hover > span { text-decoration: underline; text-underline-offset: 4px; } }
+/* The ring sits on the row's own frame, over its two hairlines, and stands 6px off the text at each end. ::after, since ::before is the +/− glyph. */
+.mores details.more > summary { position: relative; }
+.mores details.more > summary:focus-visible { outline: none; }
+.mores details.more > summary:focus-visible::after { content: ""; position: absolute; inset: 0 -6px; outline: 2px solid var(--focus); pointer-events: none; }
+.mores details.more > summary + :not(summary) { margin-top: var(--s6); }
+.mores details.more[open] { padding-bottom: var(--s6); }
+.mores details.more > :not(summary) { margin-top: 0; margin-bottom: 0; }
+.mores details.more > :not(summary) + :not(summary) { margin-top: var(--s4); }
+/* Inside the one disclosure: each part opens with a line saying what it is. */
+.rest-p > * { margin-top: 0; margin-bottom: 0; }
+.rest-p > * + * { margin-top: var(--s4); }
+.rest-p + .rest-p { padding-top: var(--s5); border-top: 1px solid var(--hair); }
+.wrap:has(> .print-gate) .doc p.rest-lab { font: 600 15px/1.3 var(--ff); letter-spacing: -0.01em; color: var(--ink); }
+/* Guidance is sentences, not figures: the interface face, set left. */
+.sx-b table.fig.guide td { font: 400 14px/22px var(--ff); text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.sx-b table.fig.guide { table-layout: fixed; }   /* the sentences wrap inside the column; they never widen the table */
+.sx-b table.fig.guide thead th { text-align: left; white-space: normal; }
+.sx-b table.fig.guide th.n { width: min(11em, 34%); overflow-wrap: anywhere; }
+.mores .hs { align-items: start; }
+/* A Pro lock, or a brief built before the reader went Pro: one quiet line, a plain link. */
+.wrap:has(> .print-gate) .sx-b .lock { color: var(--ink-2); }
+.sx-b .lock .tag-box { margin-right: var(--s2); vertical-align: 1px; }
+.sx-b .lock .btn { margin-left: var(--s2); vertical-align: middle; }
+.sx-b .lock p { font: inherit; }
+
+/* The chapter list between 701 and 1179px, where there is no rail: its own rule opens it, no empty band above. */
+.rec-pl { border-top: 0; padding-top: 0; }
+
+/* ── drawings inside the sections ─────────────────────────────────────────── */
+.gsc { --k: 208px; --n: 2.6em; }
+.gsc dl { margin: 0; }
+.gsc-ax, .gsc-r { display: grid; grid-template-columns: var(--k) minmax(0, 1fr) var(--n) var(--n); column-gap: var(--s3); align-items: center; }
+.gsc-ax { align-items: end; }
+.gsc-ax .pl-lab { color: var(--ink-3); }
+.gsc-b { position: relative; height: 22px; border-left: 1px solid var(--rule); }   /* the track below has a 1px axis: same box, so the lines meet */
+.gsc-b i { position: absolute; bottom: 0; height: 100%; display: flex; align-items: flex-start; justify-content: center; border-left: 1px solid var(--line); font: 500 var(--fs-2xs)/1 var(--mono); font-style: normal; color: var(--ink-3); }
+.gsc-b i:first-child { border-left: 0; }   /* the row's own axis is its first line */
+.gsc-b i.on { color: var(--ink); font-weight: 700; }
+.gsc-r dt { font-size: var(--fs-base); line-height: 1.3; color: var(--ink-2); padding: 5px 0; }
+.gsc-r dd { display: contents; }
+/* A line's reason: under its label, in the label's column; the bar runs the height of both. */
+.gsc-r dd.gsc-y { display: block; grid-column: 1; grid-row: 2; margin: 2px 0 0; padding-bottom: 5px; text-wrap: pretty; color: var(--ink-3); }
+.gsc-r:has(> .gsc-y) dt { padding-bottom: 0; }
+.gsc-r:has(> .gsc-y) .gsc-t { grid-row: 1 / span 2; }
+.gsc-t {
+  align-self: stretch; min-height: 26px; display: flex; align-items: center; border-left: 1px solid var(--rule);
+  background:
+    linear-gradient(var(--line), var(--line)) 47% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) 60% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) 73% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) 87% 0 / 1px 100% no-repeat;
+}
+.gsc-t i { display: block; height: 6px; background: var(--ink); }
+.gsc-r b { font: 500 var(--fs-base) var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.gsc-r em { font: 500 var(--fs-2xs) var(--mono); font-style: normal; color: var(--ink-3); }
+.gsc-r.all dt { font-size: var(--fs-md); font-weight: 700; color: var(--ink); padding: 8px 0; }
+.gsc-r.all .gsc-t i { height: 16px; background: var(--gr, var(--ink)); }
+.gsc-r.all b { font-size: var(--fs-lg); font-weight: 600; }
+.gsc-r.all em { font-size: var(--fs-sm); font-weight: 600; color: var(--gr, var(--ink)); }
+.tr-c { display: flex; align-items: flex-end; gap: 3px; height: 28px; border-bottom: 1px solid var(--rule); }
+.tr-c i { flex: 1; min-height: 2px; background: var(--ink); }
+.tr-c .now { background: var(--pos); }
+.tr-c .neg { background: var(--hot); }
+/* A label opening a paragraph: the paragraph's own face in bold, so the first line is no taller than the rest. */
+.ug strong { font: inherit; font-weight: 700; color: var(--ink); }
+/* A group behind the disclosure: the row's label names it, its items are lines inside. */
+.rows .grp { flex: 1; min-width: 0; }
+.rows .grp > p + p { margin-top: var(--s3); }
+.rows .grp .sub { display: block; color: var(--ink-3); }
+/* One label over a run of quotes: close to the quote under it, a step clear of what came before. */
+.rows .grp > p.sub + p { margin-top: var(--s1); }
+.rows .grp > p + p.sub { margin-top: var(--s4); }
+.rows .grp > p:not(.sub) + p.sub:has(a) { margin-top: var(--s2); }
+.st-t td { width: 9.5em; }
+.st-t + p { margin-bottom: var(--s5); }
+.sl-r { padding: var(--s4) 0; border-bottom: 1px solid var(--hair); }
+.sl-r:first-child { padding-top: 0; }
+.sl-h { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); }
+/* One treatment: words in Epilogue at the body size, figures in mono 13 (the table figure), the quote in Literata like every quote. */
+.sl-h b { font: 600 15px/1.4 var(--ff); color: var(--ink); }
+.sl-h em { font: 600 15px/1.4 var(--ff); font-style: normal; }
+.sl-t { position: relative; height: 22px; margin: 10px 0 6px; border-bottom: 1px solid var(--line-strong); }
+.sl-t i { position: absolute; bottom: 0; }
+.sl-t .band { height: 10px; background: color-mix(in srgb, var(--ink) 16%, transparent); border-inline: 1px solid var(--ink); }
+.sl-t .act { top: 0; width: 3px; margin-left: -1.5px; background: var(--ink); }
+.sl-t .act.up { background: var(--pos); }   /* the theme cobalt: fixed #1B35F5 was 2.6:1 on dark */
+.sl-t .act.down { background: var(--hot); }
+.wrap:has(> .print-gate) .sl p.sl-f { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px var(--s4); margin: 0; font: 400 15px/1.45 var(--ff); color: var(--ink-2); }
+.sl-f b { font: 500 13px var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+.wrap:has(> .print-gate) .sl p.sl-q { margin: 6px 0 0; font-family: var(--read); font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .gsc { --k: 132px; }
+  .sx { display: block; }
+  /* With its reasons, a scorecard line's name and why run the full width and its bar sits under them. */
+  .gsc.why .gsc-ax, .gsc.why .gsc-r { grid-template-columns: minmax(0, 1fr) var(--n) var(--n); }
+  .gsc.why .gsc-ax .pl-lab { grid-column: 1 / -1; }
+  /* Stacked: score and grade sit on the label's line and baseline, as the stacked panel rows do. The
+     reason runs the full width under that line; the bar keeps its column under both, so it still meets the scale. */
+  .gsc.why .gsc-r { align-items: baseline; }
+  .gsc.why .gsc-r dt { grid-column: 1; grid-row: 1; padding-bottom: 0; }
+  .gsc.why .gsc-r dd.gsc-y { grid-column: 1 / -1; grid-row: 2; padding-bottom: 0; }
+  .gsc.why .gsc-r .gsc-t { grid-column: 1; grid-row: 3; }
+  .gsc.why .gsc-r b { grid-column: 2; grid-row: 1; }
+  .gsc.why .gsc-r em { grid-column: 3; grid-row: 1; }
+  .gsc.why .gsc-r + .gsc-r { margin-top: var(--s2); }
+  .gsc.why .gsc-ax .pl-lab { margin-bottom: var(--s2); }
+  .gsc.why .gsc-ax > span:empty { display: none; }   /* the label cell: without it the scale fell into the 2.6em figure column */
+  .sx-h { margin-bottom: var(--s4); }
+  .sx-by { max-width: none; }
+}
+@media (max-width: 700px) {
+  .mh { padding-top: var(--s3); padding-bottom: var(--s6); }   /* the bar above is the brief's name; the title follows it closely */
+  .mh h1 { margin: var(--s3) 0 var(--s2); text-wrap: pretty; }   /* balance gives up past six lines and left NVDA a one-word last line */
+  .wrap:has(> .print-gate) .sx-b > .pull { font-size: 17px; line-height: 26px; }   /* the wrap in the selector: the 20px rule above carries it, and won without it */
+  /* at 20px it matched the chapter h2 and outranked the paragraph above it */
+  .gl-foot { margin-top: var(--s3); }
+  .mh-line { font-size: 15px; }
+  .sx-h h2 { font-size: 20px; }   /* a step under the title at its smallest (28px) */
+}
+@media (max-width: 700px) {
+  /* Two figure columns fit a phone: keep the free statements a table (label,
+     now, a year ago on one row, the column heads once) instead of the stacked
+     card that repeated both labels on every line. */
+  table.fig.st-t.st-2 { display: table; width: 100%; }
+  table.fig.st-t.st-2 thead { display: table-header-group; }
+  table.fig.st-t.st-2 tbody { display: table-row-group; }
+  table.fig.st-t.st-2 tr { display: table-row; padding: 0; }
+  table.fig.st-t.st-2 :is(th, td) { display: table-cell; vertical-align: top; }
+  table.fig.st-t.st-2 :is(td, thead th:not(:first-child)) { width: 1%; }   /* figures take their own width; the label takes the rest */
+  table.fig.st-t.st-2 td { text-align: right; white-space: nowrap; padding: 10px 0 10px var(--s3); border-bottom: 1px solid var(--hair); }
+  table.fig.st-t.st-2 td[data-label]::before { content: none; }
+  table.fig.st-t.st-2 tbody th { padding: 10px 0; }   /* same top as the figures, so label and number share a line */
+  /* The row's rule is drawn by its cells, label included, so a group's ink rule runs from the text edge. */
+  table.fig.st-t.st-2 tr { border-bottom: 0; }
+  table.fig.st-t.st-2 tbody th { border-bottom: 1px solid var(--hair); }
+}
+@media (max-width: 420px) {
+  .gsc { --k: 116px; --n: 2.2em; }
+  .gsc-ax, .gsc-r { column-gap: var(--s2); }
+}
+
+@media print {
+  /* Bars are data, not decoration: print them. */
+  :is(.gs-t, .mb, .wm, .ds-bar, .cb, .gp-key, .gsc-t, .tr-c, .sl-t, .ps-t, .ds-key) i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gl-foot .btn { display: none; }
+  .sx-h { break-after: avoid; }
+  .mores details.more > summary { display: none; }
+}
+
+/* Round 5 QA: table rows and scorecard rows sit on one text baseline, like the chart rows. */
+table.fig:is(.st-t, .fund) tr > :is(th, td) { vertical-align: baseline; }
+@media (min-width: 701px) { .gsc-r { align-items: baseline; } }
+/* A touch button is 44px tall; take the extra room from the gap above it so the phone Glance still ends on screen. */
+@media (max-width: 700px) and (any-pointer: coarse) { .gl-foot { margin-top: var(--s1); } }
+
+/* Round 6. One caption: a note under a row, a second line under a label, a
+   section's byline, the lock line and the fine print are all Epilogue at the
+   smallest token (12px in the brief) on a 1.4 line, the size the Glance already fits its one screen with. ReportView's `note` object reads the same --cap. */
+.wrap:has(> .print-gate) :is(.gp-n, .gp-r dt small, .gsc-r .gsc-y, table.fig .sub, .kv-note, .grp .sub, .sx-by, .doc p.doc-quiet, .sx-b .lock, .reads .rm, .sx-b .colophon p, .gl-foot p) { font: var(--cap); }
+/* 701 to 1023: the actions do not fit beside the facts on one line (a 10-K brief's facts wrapped under the chip up to 979). They take a row of their own under them, from the text edge. */
+@media (min-width: 701px) and (max-width: 1023px) {
+  .mh .pl-id { row-gap: var(--s3); }
+  .mh .pl-meta { flex-basis: 100%; }
+  .mh .pl-depth { margin-left: 0; width: 100%; }
+}
+
+/* Round 6b. */
+/* Reading copy keeps /method's measure and leading (640px, 17/27.2). Charts, tables, rows and their rules keep the column. */
+.wrap:has(> .print-gate) .sx-b > :is(p:not([class], [style]), .lede-p, .src-line) { max-width: 640px; line-height: 1.6; }
+.wrap:has(> .print-gate) .sx-b > .pull, .wrap:has(> .print-gate) .sx-b .rows.ug p { max-width: 640px; }
+/* Key figures: the value sat at the cell's top, 2px under the label's baseline. */
+.wrap:has(> .print-gate) table.fig.fund td:last-child { vertical-align: baseline; }
+/* A segment's share is a figure: the mono figure face, in a slot of its own before the value. */
+.gp-seg .gp-f span { min-width: 4ch; font: 500 13px/1.3 var(--mono); font-variant-numeric: tabular-nums; }
+/* The reading list's note is a line of its own at the caption's pitch, not an inline run inside the title's 24px line. */
+.reads .rm { display: block; }
+
+/* Round 6c. */
+/* A segment's value takes a fixed slot, so the share before it ends on one edge whatever the value's width. */
+.gp-seg .gp-f b { min-width: 8ch; text-align: right; }
+/* Hindsight: the quarter and its figures on one baseline, like the statement and key-figure rows. */
+.sx-b table.fig.hs-t tr > :is(th, td) { vertical-align: baseline; }
+
+/* Hindsight on a phone: the quarter and its grade share the first line, the three figures sit under their labels. */
+@media (max-width: 700px) {
+  .stk.hs-t tbody th.n { grid-column: 1 / 3; grid-row: 1; }
+  .stk.hs-t td.g { grid-column: 3; grid-row: 1; text-align: right; font-size: var(--fs-md); }
+  .stk.hs-t td[data-label]::before { white-space: nowrap; }
+  /* The head stays: "Hindsight" names the block and "Grade" labels the letter;
+     the three figures carry their own labels. Its rule sits 16px above the
+     first quarter, the row's own padding, as at 768 and up. */
+  table.fig.stk.hs-t thead { display: block; }
+  table.fig.stk.hs-t thead tr { grid-template-columns: 1fr auto; column-gap: 0; padding: 0; border: 0; }
+  table.fig.stk.hs-t thead th:nth-child(n+3) { display: none; }
+  table.fig.stk.hs-t thead th:nth-child(2) { text-align: right; }
+  /* Quarter and grade differ in face; they meet on the baseline, not the box top. */
+  .stk.hs-t tbody tr { align-items: baseline; }
+}

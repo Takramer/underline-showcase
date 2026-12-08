@@ -1,0 +1,329 @@
+/* ─── Motion, and the styles Base UI and Sonner need ─────────────────────────
+   Loaded last. Three rules hold everywhere in this file:
+
+   1. Motion says something happened: a panel opened from here, a figure
+      changed, a company was followed. Nothing loops (except a real wait) and
+      nothing moves for decoration.
+   2. Nothing is hidden at rest. Every hidden state lives in a keyframe's
+      `from`, so with script off, with reduced motion (global.css switches all
+      animation off) or in a browser without scroll timelines, the page is
+      simply there.
+   3. Only transform, opacity and clip-path move. No layout is animated except
+      the height of a disclosure, which the browser interpolates itself.
+
+   Motion answers the reader: a press, a disclosure, a panel, a toast, a
+   value that changed, a wait that is real. Nothing animates because a page
+   loaded or because it scrolled into view. */
+
+/* ── Base UI: dialog ──────────────────────────────────────────────────────── */
+/* The backdrop and the panel are siblings now, so the panel centres itself. */
+.modal-overlay { display: block; padding: 0; }
+.modal {
+  position: fixed; z-index: calc(var(--z-overlay) + 1); left: 50%; top: 50%; translate: -50% -50%;
+  width: calc(100vw - 40px);
+}
+.modal-overlay[data-starting-style] { opacity: 0; }
+.modal[data-starting-style] { opacity: 0; transform: translateY(8px) scale(.985); }
+
+/* ── Base UI: header panels ───────────────────────────────────────────────── */
+.menu-pos { z-index: var(--z-drop); }
+/* Placed by the positioner; it opens from the corner nearest its button. */
+.menu { position: static; transform-origin: var(--transform-origin); }
+.menu[data-starting-style], .menu[data-ending-style] { opacity: 0; transform: scale(.97); }
+.avatar[data-popup-open] { border-color: var(--line-strong); color: var(--ink); }
+
+/* ── Base UI: phone sheets ────────────────────────────────────────────────── */
+/* On a phone every panel rises from the bottom edge, where the thumb is, and
+   every one is the same sheet (PhoneSheet in ui.jsx): the brief's contents,
+   the header panels and the dialogs. One frame: the handle, a title row with
+   the close at the right edge, one rule under it, everything inset by the
+   gutter. One motion: the rise is --dur-4 on --ease-out-expo. */
+.sheet-bd {
+  position: fixed; inset: 0; z-index: var(--z-overlay); background: var(--scrim);
+  opacity: calc(1 - var(--drawer-swipe-progress, 0));
+  transition: opacity var(--dur-4) var(--ease-out-quart);
+}
+.sheet-bd[data-starting-style], .sheet-bd[data-ending-style] { opacity: 0; }
+.sheet-bd[data-swiping] { transition-duration: 0ms; }
+.sheet-vp { position: fixed; inset: 0; z-index: calc(var(--z-overlay) + 1); display: flex; align-items: flex-end; }
+.sheet {
+  width: 100%; max-height: 92dvh; display: flex; flex-direction: column; outline: none;
+  padding: 0 var(--gutter) env(safe-area-inset-bottom, 0px);
+  background: var(--surface); border-top: 1px solid var(--line); box-shadow: var(--shadow-pop);
+  transform: translateY(var(--drawer-swipe-movement-y, 0px));
+  transition: transform var(--dur-4) var(--ease-out-expo);
+}
+.sheet[data-starting-style], .sheet[data-ending-style] { transform: translateY(100%); }
+.sheet[data-ending-style] { transition-duration: calc(var(--drawer-swipe-strength, 1) * var(--dur-4)); }
+.sheet[data-swiping] { transition-duration: 0ms; user-select: none; }
+.sheet-handle { flex: none; width: 36px; height: 5px; margin: var(--s2) auto 0; background: var(--line-strong); }
+.sheet-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 52px; border-bottom: 1px solid var(--rule); }
+/* Trimmed to its capitals, the title centres on them, level with the close X (its line box
+   put the caps 1.9px above it). */
+.sheet-title { font-size: var(--fs-lg); font-weight: 800; letter-spacing: -0.03em; text-box: trim-both cap alphabetic; }
+.sheet-head .modal-x { width: 44px; height: 44px; margin-right: -12px; }
+/* The body reaches the sheet's edges and pads itself back in, so a row that
+   scrolls sideways can run to the edge of the screen. */
+.sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) var(--s5); }
+.sheet-body :focus-visible { outline-offset: -2px; }   /* the scroller would clip a ring drawn outside */
+.sheet .contents a { align-items: baseline; gap: 12px; padding: 11px 0; font-size: var(--fs-md); line-height: 22px; }
+.sheet .contents a i { width: 36px; padding-top: 0; font-size: 12px; }
+.sheet-foot { margin-top: var(--s4); border-top: 1px solid var(--hair); }
+/* One line that scrolls; at 360 the last link is cut at the screen edge rather than wrapping. */
+.sheet-foot nav {
+  display: flex; column-gap: var(--s5); overflow-x: auto; scrollbar-width: none;
+  margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+}
+.sheet-foot nav::-webkit-scrollbar { display: none; }
+.sheet-foot a { flex: none; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; font-size: var(--fs-base); color: var(--ink-2); }
+/* A dialog's body, and the header panels' rows, inside the sheet. */
+.sheet .modal-body { padding: var(--s5) 0 0; }
+.menu-list :is(button, a) { min-height: 44px; padding-inline: 0; font-size: var(--fs-md); }
+.menu-list :is(.mhead, .mrow) { padding-inline: 0; }
+.menu-list .mrow { justify-content: space-between; min-height: 52px; }
+@media print { .sheet-bd, .sheet-vp { display: none !important; } }
+
+/* ── Sonner ───────────────────────────────────────────────────────────────── */
+/* An ink slip with paper type, square like everything else. */
+/* `html` in front: Sonner injects its own theme rule later, at equal weight. */
+html [data-sonner-toaster][data-sonner-theme] {
+  --normal-bg: var(--ink); --normal-text: var(--bg); --normal-border: var(--ink);
+  --border-radius: 0px; font-family: var(--ff);
+}
+[data-sonner-toast] { box-shadow: none !important; font-size: var(--fs-base) !important; }
+[data-sonner-toast][data-type="error"] { background: var(--hot) !important; border-color: var(--hot) !important; color: #0E0E0E !important; }
+[data-sonner-toast] [data-button] {
+  background: var(--bg) !important; color: var(--ink) !important; border-radius: 0 !important;
+  font-weight: 700 !important; height: 26px !important;
+}
+@media print { [data-sonner-toaster] { display: none !important; } }
+
+/* ── nothing performs an entrance ─────────────────────────────────────────
+   There used to be two kinds here, and both are gone (12 Nov 2026):
+   - Arrivals: a view's first plate rose in, headline, then the grade, then
+     the figures left to right. A staggered entrance on every page load is the
+     most common motion default in generated interfaces, and it made a reader
+     wait half a second for figures that were already in the DOM.
+   - Charts drawn on scroll (`animation-timeline: view()`). A column's height
+     was tied to where the reader had scrolled, not to its value, so anyone
+     who stopped with the scorecard low on the screen saw bars at the wrong
+     height. That broke "a bar is drawn to scale or not drawn" (DESIGN.md),
+     and a full-page capture (a crawler's renderer, a screenshot, a
+     link preview) showed whole charts and section titles as blank space.
+   The view swap already cross-fades (::view-transition), which is the one
+   thing that actually happened. Charts are at their true size on first
+   paint. Do not add a reveal back; add motion only where the reader did
+   something. */
+@media print {
+  *, *::before, *::after { animation: none !important; }
+}
+
+/* ── depth opens, it does not jump ────────────────────────────────────────── */
+@supports (interpolate-size: allow-keywords) {
+  details.more, .ipo-more { interpolate-size: allow-keywords; }
+  :is(details.more, .ipo-more)::details-content {
+    block-size: 0; overflow: clip;
+    transition: block-size 280ms var(--ease-out-quart), content-visibility 280ms allow-discrete;
+  }
+  :is(details.more, .ipo-more)[open]::details-content { block-size: auto; }
+}
+details.more > summary { transition: background var(--dur-2) var(--ease-out-quart), color var(--dur-2) var(--ease-out-quart); }
+/* Hover answers a pointer that can hover. On a touch screen a tap leaves
+   :hover stuck on whatever was last touched, so these wait for (hover: hover)
+   and a press answers with :active instead (the touch block in plates.css). */
+@media (hover: hover) {
+  details.more > summary:hover { background: var(--ink); color: var(--bg); }
+  .pl-dark details.more > summary:hover { background: var(--bg); color: var(--ink); }
+
+  /* ── controls answer the hand ───────────────────────────────────────────── */
+  /* Arrows lean the way they point, on every control that carries one. */
+  :is(a, button):hover > .micon[data-icon="arrowRight"], .tf-go:hover .micon,
+  .tfive > a:hover .micon, .ipo-list a:hover .micon { transform: translateX(3px); }
+  :is(a, button):hover > .micon[data-icon="arrowDown"], .rec a:hover .micon { transform: translateY(3px); }
+  :is(a, button):hover > .micon[data-icon="arrowLeft"] { transform: translateX(-3px); }
+  :is(a, button):hover > .micon[data-icon="external"] { transform: translate(2px, -2px); }
+}
+
+/* The large ink button: the label holds, the ground gives slightly. */
+.hm-go { transition: opacity var(--dur-2) var(--ease-out-quart), transform var(--dur-1) var(--ease-out-quart); }
+.hm-go:not(:disabled):active { transform: scale(.975); }
+
+/* The ask's blanks: the rule under the one being filled turns cobalt. */
+.hm-ask :is(input, select) { transition: border-color var(--dur-2) var(--ease-out-quart); }
+.hm-ask :is(input, select):focus { border-bottom-color: var(--pos); }
+@media (hover: hover) { .hm-ask :is(input, select):hover { border-bottom-color: var(--pos); } }
+.ipo-find input { transition: border-color var(--dur-2) var(--ease-out-quart); }
+.ipo-find input:focus { border-bottom-color: var(--pos); }
+
+/* Rows that lead somewhere step toward the reader. */
+.rec a, .ipo-list a { transition: background var(--dur-1) var(--ease-out-quart), padding var(--dur-2) var(--ease-out-quart); }
+@media (hover: hover) { .rec a:hover { background: var(--hover); padding-inline: 10px; } }
+.rec a b { transition: color var(--dur-2) var(--ease-out-quart); }
+
+/* The rail: the current item's dot arrives; the others shift a hair on hover. */
+@keyframes dot-in { from { transform: scale(0); } }
+@media (min-width: 1180px) {
+  .nav a { transition: padding var(--dur-2) var(--ease-out-quart), color var(--dur-2) var(--ease-out-quart); }
+  @media (hover: hover) { .nav a:not([aria-current]):hover { padding-left: 6px; } }
+  .nav [aria-current]::after { animation: dot-in 320ms var(--ease-out-expo) both; }
+  .rail-toc .contents a { transition: padding var(--dur-2) var(--ease-out-quart), color var(--dur-2) var(--ease-out-quart); }
+  @media (hover: hover) { .rail-toc .contents a:hover { padding-left: 4px; } }
+}
+
+/* Following a company: the mark confirms with one small beat. */
+@keyframes beat { 40% { transform: scale(1.28); } }
+.watch[aria-pressed="true"] .micon, .btn[aria-pressed="true"] > .micon[data-icon="check"] { animation: beat 320ms var(--ease-out-quart); }
+
+/* Cards in the archive answer hover with their ground, not a lift: a card
+   that floats up on hover is the stock template gesture, and these are flat
+   paper like everything else. */
+.shelf > *, .arc-grid > * { transition: background var(--dur-2) var(--ease-out-quart); }
+
+/* A figure that just changed (plan price, the build clock) rolls to its new value. */
+number-flow-react { font-variant-numeric: tabular-nums; }
+
+/* ── skylines ─────────────────────────────────────────────────────────────── */
+/* The city for the reader's timezone (src/lib/skyline.js), engraved like the
+   vignette on a stock certificate, under their own sun or moon. In an empty
+   state the plate is engraved once: the border rule is drawn; each tower,
+   left to right, is outlined (each outline one stroke, drawn on by its dash),
+   then its hatching and then its windows are cut in from the top down, a line
+   at a time as the wipe passes, then its roof details rise; the far row
+   follows, the crane goes up and its trolley brings the cobalt floor out and
+   sets it on the unfinished tower, and the sun or moon comes last. Purpose: delight, at the rare tier, so it plays once
+   and stops. In a loading state the plate stands finished and the crane works
+   in a loop, fetching a floor from the yard and setting it down: state
+   indication, and the one place a loop is allowed, because the wait is real
+   and ends. Every hidden state is a keyframe's `from` (or a keyframe that the
+   resting state does not hold), so at rest and with motion off the drawing is
+   the finished plate. Strokes are in drawing units and scale with it; no
+   non-scaling-stroke, so dashes and pathLength agree. Numbers come from
+   EmptySkyline.jsx: --i per tower, and on the crane --px
+   (trolley to the yard), --up, --dg, --hs, --hg, --ks, --kg (floor, hook and
+   cable travel). */
+.sky { overflow: visible; }
+.eng > path, .eng g path { fill: none; stroke: currentColor; stroke-linecap: butt; stroke-linejoin: miter; }
+.eng .e-out { stroke-width: 0.42; }
+.eng .e-hv { stroke-width: 0.95; }
+.eng .e-lit { stroke-width: 0.3; }
+.eng .e-sh { stroke-width: 0.38; }
+.eng .e-dp { stroke-width: 0.32; }
+.eng .e-win { stroke-width: 0.6; }
+.eng .e-fl { stroke-width: 0.2; }
+.eng .e-fo { stroke-width: 0.3; }
+.eng .e-g { stroke-width: 1.1; }
+.eng .e-g2 { stroke-width: 0.4; }
+.eng :is(.e-slab, .e-placed) { fill: var(--pos); stroke: none; }
+.eng .e-placed, .eng .c-slings { opacity: 0; }
+.eng .e-built { display: none; }
+/* On a dark ground the lines are light, so more lines read brighter: the
+   shade's close ruling would glow and the lit face sink. A scratchboard
+   answers by cutting the shade's lines fainter, so lit still outweighs shade. */
+:is([data-theme="dark"], .pl-dark) .eng .e-b :is(.e-sh, .e-dp) { stroke-opacity: var(--eng-shade, 0.42); }
+:is([data-theme="dark"], .pl-dark) .eng .e-b .e-dp { --eng-shade: 0.34; }
+
+@keyframes e-draw { from { stroke-dasharray: 1 2; stroke-dashoffset: 1.02; } to { stroke-dasharray: 1 2; stroke-dashoffset: 0; } }
+@keyframes e-fade { from { opacity: 0; } }
+@keyframes e-wipe { from { clip-path: inset(-2px 100% -2px -2px); } to { clip-path: inset(-2px); } }
+@keyframes e-down { from { clip-path: inset(-1px -1px 100% -1px); } to { clip-path: inset(-1px); } }
+@keyframes e-up { from { clip-path: inset(100% -1px -1px -1px); } to { clip-path: inset(-1px); } }
+.eng [pathLength] { animation: e-draw var(--t, 600ms) var(--ease-out-quart) var(--d, 0ms) backwards; }
+.eng .e-g { --t: 560ms; }
+.eng .e-g2 { --t: 560ms; --d: 90ms; }
+/* Per tower: outline, hatching, windows, roof, each starting as the one
+   before it ends; a plotter's pen moves at one speed, so the wipes are linear. */
+.eng .e-b .e-o { --t: 420ms; --d: calc(120ms + var(--i) * 48ms); }
+.eng .e-b .e-h { animation: e-down 560ms linear calc(420ms + var(--i) * 48ms) backwards; }
+.eng .e-b .e-w { animation: e-down 380ms linear calc(860ms + var(--i) * 48ms) backwards; }
+.eng .e-b .e-r { animation: e-up 420ms var(--ease-out-quart) calc(1120ms + var(--i) * 48ms) backwards; }
+.eng .e-far { animation: e-wipe 820ms var(--ease-out-quart) 950ms backwards; }
+.eng .e-sun [pathLength] { --t: 620ms; --d: 2480ms; }
+.eng .e-sun .e-hv { --d: 2380ms; }
+.eng .e-sun .e-mh { animation: e-down 520ms linear 2700ms backwards; }
+.eng .e-sun .e-rays { animation: e-fade 520ms var(--ease-out-quart) 2760ms backwards; }
+
+/* The crane: mast climbs, head and jibs are drawn, the counterweights go on,
+   the trolley runs out from beside the mast with the floor hung high, the
+   hook lowers it onto the frame, the slings are let go and the hook rises. */
+.eng .c-mast { --t: 520ms; --d: 620ms; }
+.eng .c-head { --t: 520ms; --d: 1060ms; }
+.eng .c-cw { animation: e-fade 260ms var(--ease-out-quart) 1360ms backwards; }
+.eng :is(.c-tro, .c-hook, .c-load, .c-cable) { transform-box: view-box; }
+@keyframes c-in { from { transform: translateX(calc(var(--px) * 1px)); } }
+@keyframes c-hook { 45%, 55% { transform: translateY(calc(var(--hs) * 1px)); } }
+@keyframes c-cable { 45%, 55% { transform: scaleY(var(--ks)); } }
+@keyframes c-load { from { transform: translateY(calc(var(--up) * -1px)); } 45%, to { transform: translateY(0); } }
+@keyframes c-slings { from, 52% { opacity: 1; } 62%, to { opacity: 0; } }
+.eng .c-tro { animation: c-in 580ms var(--ease-in-out-cubic) 1500ms backwards, e-fade 160ms linear 1380ms backwards; }
+.eng :is(.c-hook, .c-cable, .c-load, .c-slings) { animation: 1100ms var(--ease-in-out-cubic) 2080ms backwards; }
+.eng .c-hook { animation-name: c-hook; }
+.eng .c-cable { animation-name: c-cable; }
+.eng .c-load { animation-name: c-load; }
+.eng .c-slings { animation-name: c-slings; }
+
+/* Loading: the plate stands; the crane hoists a floor from the yard, runs it
+   out, sets it on the frame, lets go, and runs back for the next. Nothing
+   jumps: the hook reaches the yard before the slings go on; the next floor is
+   set down in the yard while the hook is still up the jib; and a set floor
+   stays, its cobalt fading into the engraved floor under it (built in), so
+   the next one lands on a floor, not on a gap.
+   0–4 slings on · 4–16 hoist · 16–36 run out · 36–52 lower · 53–57 slings off ·
+   58 the floor is the tower's · 58–70 hook up · 70–86 run back (next floor
+   arrives in the yard 76–84) · 86–100 hook down. */
+@keyframes cb-tro {
+  0%, 16% { transform: translateX(calc(var(--px) * 1px)); }
+  36%, 70% { transform: translateX(0); }
+  86%, 100% { transform: translateX(calc(var(--px) * 1px)); }
+}
+@keyframes cb-hook {
+  0%, 4%, 100% { transform: translateY(calc(var(--hg) * 1px)); }
+  16%, 36% { transform: translateY(0); }
+  52%, 58% { transform: translateY(calc(var(--hs) * 1px)); }
+  70%, 86% { transform: translateY(0); }
+}
+@keyframes cb-cable {
+  0%, 4%, 100% { transform: scaleY(var(--kg)); }
+  16%, 36% { transform: scaleY(1); }
+  52%, 58% { transform: scaleY(var(--ks)); }
+  70%, 86% { transform: scaleY(1); }
+}
+@keyframes cb-load {
+  0%, 4% { transform: translateY(calc(var(--dg) * 1px)); opacity: 1; }
+  16%, 36% { transform: translateY(calc(var(--up) * -1px)); }
+  52%, 58% { transform: translateY(0); opacity: 1; }
+  58.1%, 76% { transform: translateY(calc(var(--dg) * 1px)); opacity: 0; }
+  84%, 100% { transform: translateY(calc(var(--dg) * 1px)); opacity: 1; }
+}
+@keyframes cb-slings { 0% { opacity: 0; } 4%, 53% { opacity: 1; } 57%, 100% { opacity: 0; } }
+@keyframes cb-placed { 0%, 57.9% { opacity: 0; } 58%, 72% { opacity: 1; } 84%, 100% { opacity: 0; } }
+.sky.eng.is-busy .e-built { display: inline; }
+.sky.eng.is-busy :is([pathLength], .e-far, .c-cw, .e-h, .e-w, .e-r, .e-mh, .e-rays) { animation: none; }
+.sky.eng.is-busy :is(.c-tro, .c-hook, .c-cable, .c-load, .c-slings, .e-placed) { animation: 6.4s var(--ease-in-out-cubic) infinite; }
+.sky.eng.is-busy .c-tro { animation-name: cb-tro; }
+.sky.eng.is-busy .c-hook { animation-name: cb-hook; }
+.sky.eng.is-busy .c-cable { animation-name: cb-cable; }
+.sky.eng.is-busy .c-load { animation-name: cb-load; }
+.sky.eng.is-busy .c-slings { animation-name: cb-slings; }
+.sky.eng.is-busy .e-placed { animation-name: cb-placed; }
+
+.sky-load { display: grid; justify-items: center; gap: var(--s3); padding: var(--s8) 0 var(--s7); }
+.sky-load-fig { width: min(400px, 88%); color: var(--ink); }
+.sky-load-fig svg { display: block; width: 100%; height: auto; }
+.sky-load p { margin: 0; font: 500 var(--fs-2xs) var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); }
+.pl-dark .sky-load-fig { color: inherit; }
+
+/* The calendar's placeholder week: rows breathe in a wave, day by day, so the
+   grid reads as arriving and not as five grey boxes. */
+@keyframes skel { 50% { opacity: .35; } }
+.week[aria-busy="true"] :is(.skel-bar, .skel-row) { animation: skel 1.5s var(--ease-in-out-cubic) infinite; }
+/* --sib is the integer @property registered in global.css. */
+@supports (animation-delay: calc(sibling-index() * 1ms)) {
+  .week[aria-busy="true"] .day { --sib: sibling-index(); }
+  .week[aria-busy="true"] .day :is(.skel-bar, .skel-row) { animation-delay: calc((var(--sib) - 1) * 110ms); }
+}
+@supports not (animation-delay: calc(sibling-index() * 1ms)) {
+  .week[aria-busy="true"] .day:nth-child(2) :is(.skel-bar, .skel-row) { animation-delay: 110ms; }
+  .week[aria-busy="true"] .day:nth-child(3) :is(.skel-bar, .skel-row) { animation-delay: 220ms; }
+  .week[aria-busy="true"] .day:nth-child(4) :is(.skel-bar, .skel-row) { animation-delay: 330ms; }
+  .week[aria-busy="true"] .day:nth-child(5) :is(.skel-bar, .skel-row) { animation-delay: 440ms; }
+}

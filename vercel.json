@@ -1,0 +1,102 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "installCommand": "npm install --include=dev",
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/(archive|watchlist|calendar|ipo|method|plans|billing|legal)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/brief/:ticker/:quarter/:year",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ipo/:cik",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/generate-report.js": {
+      "maxDuration": 180
+    },
+    "api/market.js": {
+      "maxDuration": 15
+    },
+    "api/calendar.js": {
+      "maxDuration": 15
+    },
+    "api/ipo.js": {
+      "maxDuration": 30
+    },
+    "api/random-pick.js": {
+      "maxDuration": 15
+    },
+    "api/reports.js": {
+      "maxDuration": 10
+    },
+    "api/portfolio.js": {
+      "maxDuration": 10
+    },
+    "api/billing.js": {
+      "maxDuration": 15
+    },
+    "api/account.js": {
+      "maxDuration": 15
+    },
+    "api/stripe-webhook.js": {
+      "maxDuration": 15
+    },
+    "api/cron-watchlist.js": {
+      "maxDuration": 300
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron-watchlist",
+      "schedule": "0 11 * * 1-5"
+    }
+  ]
+}
